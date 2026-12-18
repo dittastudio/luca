@@ -29,7 +29,7 @@ const colEndMap: Record<string, string> = {
 } as const
 
 const ratioMap: Record<string, string> = {
-  'auto': '',
+  auto: '',
   '16:10': 'aspect-16/10',
   '10:16': 'aspect-10/16',
   '16:9': 'aspect-16/9',

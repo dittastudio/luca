@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const body = await readBody(event) as Fields | undefined
+  const body = (await readBody(event)) as Fields | undefined
 
   if (!body) {
     throw createError({
@@ -28,21 +28,9 @@ export default defineEventHandler(async (event) => {
   }
 
   const validationSchema = z.object({
-    fname: z
-      .string()
-      .trim()
-      .min(1, 'Please provide your first name')
-      .default(''),
-    lname: z
-      .string()
-      .trim()
-      .min(1, 'Please provide your last name')
-      .default(''),
-    email: z
-      .email({ message: 'Email address must be valid' })
-      .trim()
-      .min(6, 'Please provide your email')
-      .default(''),
+    fname: z.string().trim().min(1, 'Please provide your first name').default(''),
+    lname: z.string().trim().min(1, 'Please provide your last name').default(''),
+    email: z.email({ message: 'Email address must be valid' }).trim().min(6, 'Please provide your email').default(''),
   })
 
   const validation = validationSchema.safeParse(body)
@@ -83,8 +71,7 @@ export default defineEventHandler(async (event) => {
       statusCode: 500,
       statusMessage: 'An unexpected error occurred. Please try again.',
     })
-  }
-  catch (error: any) {
+  } catch (error: any) {
     interface ErrorInfo {
       status: number
       title: string
@@ -92,7 +79,7 @@ export default defineEventHandler(async (event) => {
       instance: string
     }
 
-    const errorInfo = error?.response?.text ? JSON.parse(error.response.text) as ErrorInfo : null
+    const errorInfo = error?.response?.text ? (JSON.parse(error.response.text) as ErrorInfo) : null
 
     if (errorInfo?.title === 'Member Exists') {
       return {

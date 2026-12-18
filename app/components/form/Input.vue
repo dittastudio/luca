@@ -49,6 +49,6 @@ const onInput = (event: Event) => {
       autocomplete="off"
       spellcheck="false"
       @input="onInput"
-    >
+    />
   </template>
 </template>

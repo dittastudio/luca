@@ -15,12 +15,7 @@ const columnSpan = computed(() => Number(block.column_end) - Number(block.column
     v-editable="block"
     class="wrapper md:grid md:grid-cols-(--app-grid) md:gap-(--app-inner-gutter)"
   >
-    <div
-      :class="[
-        colStartMap[block.column_start],
-        colEndMap[block.column_end],
-      ]"
-    >
+    <div :class="[colStartMap[block.column_start], colEndMap[block.column_end]]">
       <MediaImage
         v-if="block.media && assetType === 'image'"
         class="rounded-xs"
@@ -29,8 +24,8 @@ const columnSpan = computed(() => Number(block.column_end) - Number(block.column
         :sizes="`
           100vw
           sm:100vw
-          md:${columnSpan / 12 * 100}vw
-          3xl:${columnSpan / 12 * 1800}px
+          md:${(columnSpan / 12) * 100}vw
+          3xl:${(columnSpan / 12) * 1800}px
         `"
       />
 

@@ -28,12 +28,7 @@ const swiperOptions: SwiperOptions = {
     data-component="block-card"
     class="wrapper md:grid md:grid-cols-(--app-grid) md:gap-(--app-inner-gutter)"
   >
-    <div
-      :class="[
-        colStartMap[block.column_start],
-        colEndMap[block.column_end],
-      ]"
-    >
+    <div :class="[colStartMap[block.column_start], colEndMap[block.column_end]]">
       <StoryblokLink :item="block.link">
         <CardMedia
           :title="block.title"
@@ -58,8 +53,8 @@ const swiperOptions: SwiperOptions = {
                       :sizes="`
                         100vw
                         sm:100vw
-                        md:${Number(columnSpan) / 12 * 100}vw
-                        3xl:${Number(columnSpan) / 12 * 1800}px
+                        md:${(Number(columnSpan) / 12) * 100}vw
+                        3xl:${(Number(columnSpan) / 12) * 1800}px
                       `"
                     />
 

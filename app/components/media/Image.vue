@@ -25,21 +25,21 @@ const loaded = ref(!lazy)
 const { width, height } = storyblokImageDimensions(asset.filename)
 
 const ratioValid = validAspectRatio(ratio)
-const ratioFormat = ratio && ratioValid ? calculateAspectRatio(ratioDimensions(ratio).width, ratioDimensions(ratio).height) : calculateAspectRatio(width, height)
+const ratioFormat =
+  ratio && ratioValid
+    ? calculateAspectRatio(ratioDimensions(ratio).width, ratioDimensions(ratio).height)
+    : calculateAspectRatio(width, height)
 
 const size = {
   width: ratioDimensions(ratioFormat).width,
   height: ratioDimensions(ratioFormat).height,
 }
 
-const placeholder = storyblokImage(
-  asset.filename,
-  {
-    width: size.width,
-    height: size.height,
-    quality: 10,
-  },
-)
+const placeholder = storyblokImage(asset.filename, {
+  width: size.width,
+  height: size.height,
+  quality: 10,
+})
 
 useIntersectionObserver(
   container,
@@ -58,15 +58,17 @@ useIntersectionObserver(
 
 const imgMain = useImage()
 
-const imgInfo = computed(() => imgMain.getSizes(storyblokImageUrlUpdate(asset.filename), {
-  provider: 'storyblok',
-  sizes,
-  modifiers: {
-    width: size.width,
-    height: size.height,
-    quality: 80,
-  },
-}))
+const imgInfo = computed(() =>
+  imgMain.getSizes(storyblokImageUrlUpdate(asset.filename), {
+    provider: 'storyblok',
+    sizes,
+    modifiers: {
+      width: size.width,
+      height: size.height,
+      quality: 80,
+    },
+  }),
+)
 
 const { class: className, ...rest } = attrs
 
@@ -93,7 +95,7 @@ const imgAttrs = computed(() => ({
       :class="[{ 'is-loaded': loaded, 'is-lazy': lazy }]"
       :loading="lazy ? 'eager' : 'lazy'"
       @load="loaded = true"
-    >
+    />
 
     <img
       v-if="lazy"
@@ -103,7 +105,7 @@ const imgAttrs = computed(() => ({
       :height="size.height"
       alt=""
       loading="lazy"
-    >
+    />
   </picture>
 </template>
 

@@ -20,7 +20,7 @@ useHead({
 })
 
 useSeoMeta({
-  titleTemplate: title => (title ? `${title} - LUCA` : 'LUCA'),
+  titleTemplate: (title) => (title ? `${title} - LUCA` : 'LUCA'),
   robots: 'index, follow',
 })
 

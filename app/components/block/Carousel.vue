@@ -32,7 +32,9 @@ const swiperOptions = computed<SwiperOptions>(() => ({
   },
 }))
 
-const slides = computed(() => block.two_per_slide ? arrayToTuples<Slide>(block.items) : block.items?.map(item => [item]))
+const slides = computed(() =>
+  block.two_per_slide ? arrayToTuples<Slide>(block.items) : block.items?.map((item) => [item]),
+)
 </script>
 
 <template>
@@ -63,14 +65,16 @@ const slides = computed(() => block.two_per_slide ? arrayToTuples<Slide>(block.i
                   class="h-full rounded-xs"
                   :asset="item.media"
                   :sizes="
-                    block.two_per_slide ? `
+                    block.two_per_slide
+                      ? `
                       50vw
-                      md:${(5 / 12 * 100)}vw
-                      3xl:${(5 / 12 * 1800)}px
-                    ` : `
+                      md:${(5 / 12) * 100}vw
+                      3xl:${(5 / 12) * 1800}px
+                    `
+                      : `
                       100vw
-                      md:${(10 / 12 * 100)}vw
-                      3xl:${(10 / 12 * 1800)}px
+                      md:${(10 / 12) * 100}vw
+                      3xl:${(10 / 12) * 1800}px
                     `
                   "
                 />

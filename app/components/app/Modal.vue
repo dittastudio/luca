@@ -43,6 +43,10 @@ const setClose = () => {
   emit('close')
 }
 
+const preventCancel = (event: Event) => {
+  event.preventDefault()
+}
+
 const closeWithEscKey = (event: KeyboardEvent) => {
   if (event.key === 'Escape' || event.key === 'Esc') {
     setClose()
@@ -50,19 +54,19 @@ const closeWithEscKey = (event: KeyboardEvent) => {
 }
 
 onMounted(() => {
-  dialog.value?.addEventListener('cancel', event => event.preventDefault())
-  dialog.value?.addEventListener('keyup', event => closeWithEscKey(event))
+  dialog.value?.addEventListener('cancel', preventCancel)
+  dialog.value?.addEventListener('keyup', closeWithEscKey)
 })
 
 onUnmounted(() => {
-  dialog.value?.removeEventListener('cancel', event => event.preventDefault())
-  dialog.value?.removeEventListener('keyup', event => closeWithEscKey(event))
+  dialog.value?.removeEventListener('cancel', preventCancel)
+  dialog.value?.removeEventListener('keyup', closeWithEscKey)
   dialog.value?.removeEventListener('animationend', animationend)
 })
 
 watch(
   () => isOpen,
-  openVal => openVal ? openModal() : closeModal(),
+  (openVal) => (openVal ? openModal() : closeModal()),
 )
 </script>
 
@@ -83,9 +87,7 @@ watch(
           ]"
           @click="setClose"
         >
-          <span
-            class="flex items-center size-6 p-[8px] text-white bg-white/20 rounded-full"
-          >
+          <span class="flex items-center size-6 p-[8px] text-white bg-white/20 rounded-full">
             <span
               :class="[
                 'relative block w-full h-[1.5px]',
@@ -95,9 +97,7 @@ watch(
             />
           </span>
 
-          <span class="sr-only">
-            Close
-          </span>
+          <span class="sr-only"> Close </span>
         </button>
 
         <div class="flex w-full min-h-[200px] bg-white/20 text-green rounded-xs border border-white/20 overflow-hidden">

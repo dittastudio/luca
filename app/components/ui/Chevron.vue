@@ -13,7 +13,6 @@ const { isOpen = false, size = '0.4em' } = defineProps<Props>()
     :class="{ 'ui-chevron--is-open': isOpen }"
     :style="`--size: ${size}`"
   >
-
     <span
       class="ui-chevron__item ui-chevron__item--up block border-t border-r size-[var(--size)] -rotate-45 transition-[opacity,translate] md:hidden"
       :class="{
@@ -34,7 +33,7 @@ const { isOpen = false, size = '0.4em' } = defineProps<Props>()
 
 <style scoped>
 .ui-chevron {
-  grid-template-areas: "stack";
+  grid-template-areas: 'stack';
 }
 
 .ui-chevron__item {

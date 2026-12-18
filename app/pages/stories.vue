@@ -30,9 +30,7 @@ useSeoMeta({
     v-if="story"
     :themes="story.content.themes"
   >
-    <AppStory
-      :is-open="route.name === 'stories-page'"
-    >
+    <AppStory :is-open="route.name === 'stories-page'">
       <Transition
         name="fade"
         mode="out-in"
@@ -42,7 +40,7 @@ useSeoMeta({
           :key="route.fullPath"
         >
           <Suspense>
-            <NuxtPage :page-key="route => route.fullPath" />
+            <NuxtPage :page-key="(route) => route.fullPath" />
           </Suspense>
         </div>
       </Transition>
