@@ -21,7 +21,7 @@ const calculateAspectRatio = (width: number, height: number, newWidth: number = 
   return `${aspectRatioWidth}:${aspectRatioHeight}`
 }
 
-const ratioDimensions = (ratio: Luca.TAspectRatios | string | number): Luca.ImageDimensions => {
+const ratioDimensions = (ratio: string | number): Luca.ImageDimensions => {
   const parts = ratio
     .toString()
     .split(':')

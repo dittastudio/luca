@@ -43,6 +43,10 @@ const setClose = () => {
   emit('close')
 }
 
+const preventCancel = (event: Event) => {
+  event.preventDefault()
+}
+
 const closeWithEscKey = (event: KeyboardEvent) => {
   if (event.key === 'Escape' || event.key === 'Esc') {
     setClose()
@@ -50,13 +54,13 @@ const closeWithEscKey = (event: KeyboardEvent) => {
 }
 
 onMounted(() => {
-  dialog.value?.addEventListener('cancel', (event) => event.preventDefault())
-  dialog.value?.addEventListener('keyup', (event) => closeWithEscKey(event))
+  dialog.value?.addEventListener('cancel', preventCancel)
+  dialog.value?.addEventListener('keyup', closeWithEscKey)
 })
 
 onUnmounted(() => {
-  dialog.value?.removeEventListener('cancel', (event) => event.preventDefault())
-  dialog.value?.removeEventListener('keyup', (event) => closeWithEscKey(event))
+  dialog.value?.removeEventListener('cancel', preventCancel)
+  dialog.value?.removeEventListener('keyup', closeWithEscKey)
   dialog.value?.removeEventListener('animationend', animationend)
 })
 

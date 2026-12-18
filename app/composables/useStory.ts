@@ -1,12 +1,13 @@
-import type { ISbStoriesParams, ISbStoryData, StoryblokBridgeConfigV2 } from '@storyblok/js'
+import type { ISbStoryData } from '@storyblok/js'
+import type { LivePreviewOptions, StoryblokStoryQuery } from '@storyblok/vue'
 import type { LocationQuery } from 'vue-router'
 
 type UseAsyncDataOptions = Omit<Parameters<typeof useAsyncStoryblok>[1], 'api' | 'bridge'>
 
 export async function useStory<T>(
   slug: string = '',
-  api: ISbStoriesParams = {},
-  bridge: StoryblokBridgeConfigV2 = {},
+  api: StoryblokStoryQuery = {},
+  bridge: LivePreviewOptions = {},
   options: UseAsyncDataOptions = {},
   query?: LocationQuery,
 ) {
