@@ -4,8 +4,11 @@ import type { Page } from '#storyblok-components'
 const route = useRoute()
 
 definePageMeta({
+  // Stories open as an overlay on top of /stories (a child route that inherits this meta), so keep the list's
+  // scroll position when opening, closing or switching between stories.
   scrollToTop: (to, from) => {
-    return !(to.path === '/stories' && from.path.startsWith('/stories/') && from.path.length > 9)
+    const isStories = (path: string) => path === '/stories' || path.startsWith('/stories/')
+    return !(isStories(to.path) && isStories(from.path))
   },
 })
 
