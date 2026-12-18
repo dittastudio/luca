@@ -80,7 +80,7 @@ watch(
       <div class="relative">
         <button
           :class="[
-            'absolute z-1 top-3 right-3 -m-4 p-4',
+            'absolute z-1 top-3 left-3 -m-4 p-4',
             'text-white outline-none',
             'transition-opacity duration-200 ease-smooth',
             'hover:opacity-60',
