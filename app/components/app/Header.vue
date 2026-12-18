@@ -208,8 +208,6 @@ onUnmounted(() => {
           <div
             class="max-md:flex max-md:flex-col max-md:items-center max-md:justify-center max-md:gap-6 max-md:w-full max-md:pt-8 md:hidden"
           >
-            <IconMichelin class="app-header__michelin w-[20px] h-[23px] backface-hidden md:hidden" />
-
             <button
               :class="['app-header__cta', 'block pointer-events-auto']"
               type="button"
@@ -234,7 +232,7 @@ onUnmounted(() => {
       </div>
 
       <div class="app-header__details flex gap-6 items-center">
-        <IconMichelin class="w-[20px] h-[23px] max-md:hidden" />
+        <IconMichelin class="w-[20px] h-[23px]" />
 
         <button
           class="app-header__reservations"
@@ -532,13 +530,8 @@ onUnmounted(() => {
     pointer-events: none;
     transition-duration: 0.2s;
   }
-}
 
-.app-header__reservations {
   @variant max-md {
-    opacity: 1;
-    transition: opacity 0.5s var(--ease-smooth);
-
     .app-header--is-open & {
       opacity: 0;
       transition-duration: 0.2s;
