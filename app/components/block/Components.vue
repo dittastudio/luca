@@ -113,7 +113,6 @@ const isStory = computed(() => route.path.startsWith('/stories/'))
 
 .block-components__item--block_carousel + .block-components__item--block_carousel {
   --_spacing: clamp(80px, 65.9155px + 3.7559vw, 120px);
-
 }
 
 .block-components__item--block_card + .block-components__item--block_card,
@@ -162,7 +161,10 @@ const isStory = computed(() => route.path.startsWith('/stories/'))
   }
 
   @variant md {
-    padding-block-start: max(calc((var(--app-cover-logo-height) / 2) - (0.212 * (var(--_max-width) - (var(--app-outer-gutter) * 2)))), --spacing(12));
+    padding-block-start: max(
+      calc((var(--app-cover-logo-height) / 2) - (0.212 * (var(--_max-width) - (var(--app-outer-gutter) * 2)))),
+      --spacing(12)
+    );
   }
 
   @variant 3xl {

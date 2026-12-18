@@ -37,21 +37,7 @@ const swiperOptions: SwiperOptions = {
 <template>
   <div
     v-editable="block"
-    class="
-      block-gallery
-      relative
-      overflow-hidden
-      h-dvh
-      after:absolute
-      after:right-0
-      after:bottom-0
-      after:left-0
-      after:w-[calc(100%-var(--app-outer-gutter)*2)]
-      after:mx-auto
-      after:opacity-20
-      after:border-b
-      after:border-current
-    "
+    class="block-gallery relative overflow-hidden h-dvh after:absolute after:right-0 after:bottom-0 after:left-0 after:w-[calc(100%-var(--app-outer-gutter)*2)] after:mx-auto after:opacity-20 after:border-b after:border-current"
   >
     <UiCarousel
       v-if="block.items"
@@ -62,25 +48,11 @@ const swiperOptions: SwiperOptions = {
     >
       <template #slide="{ slide, index }">
         <div
-          class="
-            wrapper
-            h-full
-            py-(--app-header-height)
-            bg-(--app-background-color)
-            md:pt-[calc(var(--app-header-height)/1.5)]
-            md:pb-[calc(var(--app-header-height)*0.85)]
-          "
+          class="wrapper h-full py-(--app-header-height) bg-(--app-background-color) md:pt-[calc(var(--app-header-height)/1.5)] md:pb-[calc(var(--app-header-height)*0.85)]"
         >
           <div
             v-if="slide?.media?.filename"
-            class="
-              block-gallery__media-container
-              h-full
-              w-full
-              flex
-              items-center
-              justify-center
-            "
+            class="block-gallery__media-container h-full w-full flex items-center justify-center"
             :style="{
               '--media-w': getMediaDimensions(slide).width || undefined,
               '--media-h': getMediaDimensions(slide).height || undefined,
@@ -115,19 +87,7 @@ const swiperOptions: SwiperOptions = {
 
     <h5
       v-if="block.items"
-      class="
-        type-body-large
-        wrapper
-        py-(--app-outer-gutter)
-        absolute
-        right-0
-        bottom-0
-        left-0
-        flex
-        gap-4
-        bg-(--app-background-color)
-        md:gap-8
-      "
+      class="type-body-large wrapper py-(--app-outer-gutter) absolute right-0 bottom-0 left-0 flex gap-4 bg-(--app-background-color) md:gap-8"
     >
       <span
         v-if="block.items?.length > 1"

@@ -13,8 +13,7 @@ const settings = await useStory<Settings>('/settings')
 
 // Hacky as FOOK: Get the menus from the navigation_new field
 const targetMenuNavigation = settings.value?.content?.navigation_new?.find(
-  (item): item is LinkGroup =>
-    item._uid === 'fe37b5ba-350c-46ae-8f1f-cde1956b0268' && 'links' in item,
+  (item): item is LinkGroup => item._uid === 'fe37b5ba-350c-46ae-8f1f-cde1956b0268' && 'links' in item,
 )
 
 const getMenus = computed(() => {
@@ -54,8 +53,8 @@ const getMenus = computed(() => {
         :sizes="`
           100vw
           sm:100vw
-          md:${10 / 12 * 100}vw
-          3xl:${10 / 12 * 1800}px
+          md:${(10 / 12) * 100}vw
+          3xl:${(10 / 12) * 1800}px
         `"
       />
     </div>

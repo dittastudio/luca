@@ -21,7 +21,7 @@ useIntersectionObserver(
     class="flex flex-col items-center justify-start w-full h-[135px] md:h-[200px]"
   >
     <div
-      class="ui-connection__line "
+      class="ui-connection__line"
       :class="[
         'w-px h-full bg-current origin-top',
         'transition-[opacity,scale] duration-1500 ease-outExpo',

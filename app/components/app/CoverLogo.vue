@@ -11,14 +11,12 @@ const footer = ref<HTMLElement | null>(null)
 onMounted(() => {
   footer.value = document.querySelector('footer')
 
-  if (!footer.value || !isMd.value)
-    return
+  if (!footer.value || !isMd.value) return
 
   useIntersectionObserver(
     footer.value,
     ([target]) => {
-      if (!target)
-        return
+      if (!target) return
 
       isHidden.value = target.isIntersecting
     },
@@ -37,7 +35,7 @@ const stylesOut = computed(() => {
   }
 
   const scrollThreshold = window.innerHeight / 1.5
-  const opacityValue = Math.max(0, Math.min(1, 1 - (y.value / scrollThreshold)))
+  const opacityValue = Math.max(0, Math.min(1, 1 - y.value / scrollThreshold))
 
   return { opacity: opacityValue }
 })
@@ -45,23 +43,7 @@ const stylesOut = computed(() => {
 
 <template>
   <div
-    class="
-      sticky
-      top-0
-      -mt-(--app-cover-logo-height)
-      z-(--app-layer-one)
-      flex
-      items-center
-      justify-center
-      w-full
-      h-(--app-cover-logo-height)
-      text-white
-      pointer-events-none
-      transition-opacity
-      duration-300
-      ease-smooth
-      max-md:drop-shadow-lg
-    "
+    class="sticky top-0 -mt-(--app-cover-logo-height) z-(--app-layer-one) flex items-center justify-center w-full h-(--app-cover-logo-height) text-white pointer-events-none transition-opacity duration-300 ease-smooth max-md:drop-shadow-lg"
     :class="{
       'opacity-100': !isHidden,
       'opacity-0': isHidden,

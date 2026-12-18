@@ -29,8 +29,8 @@ const isStoryPage = computed(() => route.path.startsWith('/stories/') && route.p
         :sizes="`
           100vw
           sm:100vw
-          md:${(5 / 12 * 100)}vw
-          3xl:${(5 / 12 * 1800)}px
+          md:${(5 / 12) * 100}vw
+          3xl:${(5 / 12) * 1800}px
         `"
       />
 

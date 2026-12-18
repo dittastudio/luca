@@ -28,7 +28,7 @@ const paginationEl = ref<HTMLDivElement | null>(null)
 const currentSlidesPerView = 1
 
 const updatePagination = (swiper: Swiper) => {
-  if (swiper.realIndex < (slides.length - (currentSlidesPerView + 1))) {
+  if (swiper.realIndex < slides.length - (currentSlidesPerView + 1)) {
     const bulletSize = 16
     const position = swiper.realIndex < 3 ? 0 : -Math.abs(bulletSize * (swiper.realIndex - 2))
 
@@ -95,18 +95,20 @@ watch(
   },
 )
 
-watch(() => options, () => {
-  if (!swiper.value) {
-    return
-  }
+watch(
+  () => options,
+  () => {
+    if (!swiper.value) {
+      return
+    }
 
-  if (typeof options?.autoplay === 'boolean' && !options?.autoplay) {
-    swiper.value.autoplay.pause()
-  }
-  else if (typeof options?.autoplay === 'object') {
-    swiper.value.autoplay.start()
-  }
-})
+    if (typeof options?.autoplay === 'boolean' && !options?.autoplay) {
+      swiper.value.autoplay.pause()
+    } else if (typeof options?.autoplay === 'object') {
+      swiper.value.autoplay.start()
+    }
+  },
+)
 </script>
 
 <template>
@@ -253,7 +255,11 @@ watch(() => options, () => {
     height: 400px;
     margin: auto;
 
-    background-image: radial-gradient(circle, --alpha(var(--color-black) / 50%) 0%, --alpha(var(--color-black) / 0%) 50%);
+    background-image: radial-gradient(
+      circle,
+      --alpha(var(--color-black) / 50%) 0%,
+      --alpha(var(--color-black) / 0%) 50%
+    );
     background-repeat: no-repeat;
     background-size: contain;
   }

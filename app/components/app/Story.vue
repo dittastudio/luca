@@ -6,8 +6,7 @@ interface Props {
 const { isOpen = false } = defineProps<Props>()
 
 const onEsc = () => {
-  if (isOpen)
-    navigateTo('/stories')
+  if (isOpen) navigateTo('/stories')
 }
 
 let handleKeyUp: ((e: KeyboardEvent) => void) | null = null
@@ -136,7 +135,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: var(--app-header-height);
   margin-top: calc(-1 * var(--app-header-height));
-  padding-block:var(--app-header-padding-y);
+  padding-block: var(--app-header-padding-y);
 
   @variant md {
     align-items: flex-start;

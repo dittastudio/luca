@@ -16,13 +16,14 @@ const options = {
 
 const { data: oembed, error } = await useAsyncData(
   block._uid,
-  async () => await $fetch('/api/oembed', {
-    method: 'post',
-    body: {
-      url: block.media_url,
-      params: options,
-    },
-  }),
+  async () =>
+    await $fetch('/api/oembed', {
+      method: 'post',
+      body: {
+        url: block.media_url,
+        params: options,
+      },
+    }),
 )
 </script>
 

@@ -1,8 +1,8 @@
 {
   "name": "luca",
-  "type": "module",
   "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "sb:login": "storyblok login",
     "sb:logout": "storyblok logout",

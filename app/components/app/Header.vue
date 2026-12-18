@@ -102,11 +102,7 @@ onUnmounted(() => {
     <!-- START: Mobile only background overlay -->
     <button
       tabindex="-1"
-      :class="[
-        'app-header__bg--mobile',
-        'absolute inset-0 h-screen cursor-default bg-green',
-        'md:hidden',
-      ]"
+      :class="['app-header__bg--mobile', 'absolute inset-0 h-screen cursor-default bg-green', 'md:hidden']"
       type="button"
       @click="closeAllDropdowns"
     >
@@ -132,11 +128,7 @@ onUnmounted(() => {
     <div class="relative flex items-center justify-between h-full py-(--app-header-padding-y) md:items-start wrapper">
       <!-- START: Mobile only hamburger -->
       <button
-        :class="[
-          'app-header__switch',
-          'relative z-1 -m-4 p-4 pointer-events-auto',
-          'md:hidden',
-        ]"
+        :class="['app-header__switch', 'relative z-1 -m-4 p-4 pointer-events-auto', 'md:hidden']"
         type="button"
         @click="toggleNavigation"
       >
@@ -213,21 +205,18 @@ onUnmounted(() => {
             </template>
           </div>
 
-          <div class="max-md:flex max-md:flex-col max-md:items-center max-md:justify-center max-md:gap-6 max-md:w-full max-md:pt-8 md:hidden">
+          <div
+            class="max-md:flex max-md:flex-col max-md:items-center max-md:justify-center max-md:gap-6 max-md:w-full max-md:pt-8 md:hidden"
+          >
             <IconMichelin class="app-header__michelin w-[20px] h-[23px] backface-hidden md:hidden" />
 
             <button
-              :class="[
-                'app-header__cta',
-                'block pointer-events-auto',
-              ]"
+              :class="['app-header__cta', 'block pointer-events-auto']"
               type="button"
               :tabindex="reservationsOpen ? '0' : '-1'"
               @click="reservationsOpen = true"
             >
-              <AppearanceButton>
-                Reservations
-              </AppearanceButton>
+              <AppearanceButton> Reservations </AppearanceButton>
             </button>
           </div>
         </nav>
@@ -264,7 +253,7 @@ onUnmounted(() => {
         <AppModal
           :is-open="reservationsOpen"
           :force="reservationsForce"
-          @close="() => reservationsOpen = false"
+          @close="() => (reservationsOpen = false)"
         >
           <iframe
             src="https://www.sevenrooms.com/reservations/luca"
@@ -350,7 +339,7 @@ onUnmounted(() => {
 .app-header__gradient {
   translate: 0 -100% 0;
   opacity: 0;
-  fill: url("#app-header__gradient");
+  fill: url('#app-header__gradient');
   transition:
     opacity 0.4s var(--ease-in),
     translate 0.4s var(--ease-in);

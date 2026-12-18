@@ -61,26 +61,11 @@ const socialList = [
 
 <template>
   <div
-    class="
-      wrapper
-      relative
-      z-1
-      pb-8
-      bg-(--app-background-color)
-      transition-[background-color]
-      duration-(--app-background-speed)
-      ease-(--app-background-ease)
-    "
+    class="wrapper relative z-1 pb-8 bg-(--app-background-color) transition-[background-color] duration-(--app-background-speed) ease-(--app-background-ease)"
   >
-    <hr class="opacity-20">
+    <hr class="opacity-20" />
 
-    <div
-      :class="[
-        'grid grid-cols-1 pt-8',
-        'sm:grid-cols-2 sm:gap-(--app-inner-gutter)',
-        'xl:grid-cols-(--app-grid)',
-      ]"
-    >
+    <div :class="['grid grid-cols-1 pt-8', 'sm:grid-cols-2 sm:gap-(--app-inner-gutter)', 'xl:grid-cols-(--app-grid)']">
       <div
         :class="[
           'flex flex-col gap-8 justify-between',
@@ -111,12 +96,7 @@ const socialList = [
       <AppFooterAccordion
         v-if="openingTimesTitle && storyblokRichTextContent(openingTimes)"
         :id="openingTimesTitle"
-        :class="[
-          'prose prose--small',
-          'max-sm:text-center',
-          'xl:col-span-3',
-          '2xl:col-span-2',
-        ]"
+        :class="['prose prose--small', 'max-sm:text-center', 'xl:col-span-3', '2xl:col-span-2']"
       >
         <template #title>
           <h2>
@@ -134,12 +114,7 @@ const socialList = [
       <AppFooterAccordion
         v-if="contactTitle && storyblokRichTextContent(contact)"
         :id="contactTitle"
-        :class="[
-          'prose prose--small',
-          'max-sm:text-center',
-          'xl:col-span-3',
-          '2xl:col-span-2',
-        ]"
+        :class="['prose prose--small', 'max-sm:text-center', 'xl:col-span-3', '2xl:col-span-2']"
       >
         <template #title>
           <h2>
@@ -157,12 +132,7 @@ const socialList = [
       <AppFooterAccordion
         v-if="reservationsTitle && storyblokRichTextContent(reservations)"
         :id="reservationsTitle"
-        :class="[
-          'prose prose--small',
-          'max-sm:text-center',
-          'xl:col-span-3',
-          '2xl:col-span-2',
-        ]"
+        :class="['prose prose--small', 'max-sm:text-center', 'xl:col-span-3', '2xl:col-span-2']"
       >
         <template #title>
           <h2>

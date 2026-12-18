@@ -39,9 +39,7 @@ useHead({
       </p>
 
       <NuxtLink to="/">
-        <AppearanceButton>
-          Back to home
-        </AppearanceButton>
+        <AppearanceButton> Back to home </AppearanceButton>
       </NuxtLink>
     </div>
   </div>
