@@ -41,13 +41,14 @@ watchEffect(() => {
   }
 
   if (shouldPlay.value) {
-    video.value.play()
+    // autoplay can be rejected (e.g. low-power mode); the video just stays paused
+    video.value.play().catch(() => {})
   }
   else if (!video.value.paused) {
     video.value.pause()
     muted.value = true
   }
-})
+}, { flush: 'post' })
 </script>
 
 <template>
