@@ -95,9 +95,6 @@ export default defineNuxtConfig({
       ignore: [(route) => route.includes('?')],
     },
   },
-  future: {
-    compatibilityVersion: 4,
-  },
   features: {
     noScripts: false,
   },
@@ -128,12 +125,6 @@ export default defineNuxtConfig({
         svgo: false,
       }),
     ],
-    vue: {
-      script: {
-        defineModel: true,
-        propsDestructure: true,
-      },
-    },
   },
   typescript: {
     strict: true,
