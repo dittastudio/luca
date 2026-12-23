@@ -1,0 +1,59 @@
+# Plan: Performance milestones
+
+Status: **milestone 1 done**. Milestones 2–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
+
+## 1. Load images from the server-rendered HTML ✅
+
+**Problem.** `app/components/media/Image.vue` sets `src` and `srcset` only after hydration and an IntersectionObserver callback. `lazy` defaults to `true` and no caller turns it off. The prerendered HTML ships `src=""`, so the browser can't discover the top image (the LCP element) until JavaScript has run, and then it fades in over 1s. The `loading` attribute is also inverted (`lazy ? 'eager' : 'lazy'`), and the fallback `src` is the full-size original.
+
+**Plan.**
+
+- Rebuild `MediaImage` as a thin wrapper around `<NuxtImg>`. Keep its props so the 7 callers barely change.
+- Put the real `src`, `srcset` and `sizes` in the SSR HTML. Below-the-fold images use native `loading="lazy"`.
+- Add a `priority` prop: eager loading and `fetchpriority="high"`. `BlockComponents` passes it to the first block only, and at most 1–2 images per page get it.
+- Keep the blurred placeholder, but don't use `NuxtImg`'s `placeholder` prop. That prop renders only the placeholder on the server and swaps to the main image in `onMounted` through `new Image()`. That's the same problem we have now, and it also ignores `loading="lazy"`. Render the placeholder as a separate layer under the real `<img>` instead, and fade the real image in on `@load`. `NuxtImg` re-emits `load` for images that finished before hydration.
+- Show images with no fade when JavaScript is off (`@media (scripting: none)`), and skip the fade under `prefers-reduced-motion`.
+
+**Also fixed:** unprefixed `100vw` / `50vw` sizes were read by `@nuxt/image` as a 1px screen, adding useless `1w`/`2w` srcset entries. They're now `xs:100vw` / `xs:50vw`.
+
+**Done when:** the prerendered HTML for a page contains the hero image's `srcset` with `fetchpriority="high"`, images lower on the page use `loading="lazy"`, and the blur-up effect still shows.
+
+## 2. Take Swiper out of every page's bundle
+
+`app/components/ui/Carousel.vue` imports Swiper statically, and `BlockComponents` references every block, so Swiper ships on every page. `onMounted` then waits a fixed 1000ms before setting it up.
+
+- Load Swiper with `await import('swiper')` in `onMounted` and remove the `wait(1000)`. Or render `<LazyBlockGallery>` and `<LazyBlockCarousel>` so those blocks only load on pages that use them.
+- Later, consider replacing `BlockCarousel` with a native CSS scroll-snap carousel (Modern Web Guidance `carousel` guide). Keep Swiper only where the Gallery needs the fade effect.
+
+## 3. Stop the Gallery loading every slide at once
+
+With `effect: 'fade'`, all slides overlap, so each slide's observer reports it as visible and every image downloads together. Load only the active slide and its neighbours. Or, once milestone 1 is done, add `loading="lazy"` and `fetchpriority="low"` to slides that aren't showing.
+
+## 4. Lazy-load oEmbed players
+
+In `server/api/oembed.post.ts`, add `iframe.setAttribute('loading', 'lazy')` next to the existing `src` rewrite. YouTube, Vimeo and SoundCloud players are heavy.
+
+## 5. Keep text steady while the web fonts load
+
+All fonts use `font-display: swap` and nothing matches the fallback font's size to the web font. Add `font-size-adjust: from-font` to `body` (all major browsers since 2024). Also drop `system-ui` after the generic `serif` or `sans-serif` in the font stacks, where it is never used. The three font preloads are fine.
+
+## 6. Scope `will-change` on card hover
+
+`app/components/card/Media.vue` sets `will-change: filter` permanently on every card. Apply it only on hover, or drop it. Animating a 20px blur is costly to draw.
+
+## 7. Move the mobile logo fade to CSS
+
+`app/components/app/CoverLogo.vue` uses `useScroll` to update opacity on every scroll event. Use a scroll-driven animation (`animation-timeline: scroll()`) inside `@supports`, and keep the current JavaScript as the fallback (scroll-driven animations have been in every major browser only since October 2026).
+
+## 8. Background video details
+
+In `app/components/media/Video.vue`, add `width` and `height` attributes so the layout doesn't shift, and don't autoplay under `prefers-reduced-motion: reduce`. Keep the IntersectionObserver: native `loading="lazy"` on `<video>` is still Chrome and Edge only.
+
+## Optional
+
+- Try `format: 'avif'` with the Storyblok provider and compare file sizes against WebP.
+
+## Deliberately skipped
+
+- **Speculation rules**: Modern Web Guidance advises against them for single-page apps, and `NuxtLink` already prefetches.
+- **`content-visibility`**: the pages are too short to benefit.
