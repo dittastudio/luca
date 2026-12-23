@@ -1,6 +1,6 @@
 # Plan: Performance milestones
 
-Status: **milestones 1–3 done**. Milestones 4–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
+Status: **milestones 1–4 done**. Milestones 5–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
 
 ## 1. Load images from the server-rendered HTML ✅
 
@@ -32,9 +32,9 @@ We chose this over `<LazyBlockGallery>` / `<LazyBlockCarousel>` because `BlockCa
 
 **Done.** `BlockGallery` renders a slide's media only for the active slide and its neighbours (wrapping, as the gallery loops), and keeps it once rendered so going back doesn't refetch. On an 8-slide gallery, the first load fetches 3 slides, and each step forward fetches one more.
 
-## 4. Lazy-load oEmbed players
+## 4. Lazy-load oEmbed players ✅
 
-In `server/api/oembed.post.ts`, add `iframe.setAttribute('loading', 'lazy')` next to the existing `src` rewrite. YouTube, Vimeo and SoundCloud players are heavy.
+**Done.** `server/api/oembed.post.ts` sets `loading="lazy"` on the player iframe next to the `src` rewrite, so YouTube, Vimeo, SoundCloud and Mixcloud players below the fold load only when scrolled near. An autoplaying player below the fold now starts when it comes into view.
 
 ## 5. Keep text steady while the web fonts load
 

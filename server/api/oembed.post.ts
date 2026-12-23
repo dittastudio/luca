@@ -118,6 +118,7 @@ export default defineEventHandler(async (event) => {
   }
 
   iframe.setAttribute('src', srcUrl.toString())
+  iframe.setAttribute('loading', 'lazy')
 
   const payload = {
     ...data,
