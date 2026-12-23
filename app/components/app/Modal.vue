@@ -36,15 +36,10 @@ const animationend = (event: AnimationEvent) => {
 
 const closeModal = () => {
   dialog.value?.classList.add('app-modal--close')
-  dialog.value?.addEventListener('animationend', animationend)
 }
 
 const setClose = () => {
   emit('close')
-}
-
-const preventCancel = (event: Event) => {
-  event.preventDefault()
 }
 
 const closeWithEscKey = (event: KeyboardEvent) => {
@@ -52,17 +47,6 @@ const closeWithEscKey = (event: KeyboardEvent) => {
     setClose()
   }
 }
-
-onMounted(() => {
-  dialog.value?.addEventListener('cancel', preventCancel)
-  dialog.value?.addEventListener('keyup', closeWithEscKey)
-})
-
-onUnmounted(() => {
-  dialog.value?.removeEventListener('cancel', preventCancel)
-  dialog.value?.removeEventListener('keyup', closeWithEscKey)
-  dialog.value?.removeEventListener('animationend', animationend)
-})
 
 watch(
   () => isOpen,
@@ -75,6 +59,9 @@ watch(
     ref="dialog"
     class="app-modal block overflow-x-hidden w-full max-w-full max-h-full m-auto bg-transparent"
     @click.self="setClose"
+    @cancel.prevent
+    @keyup="closeWithEscKey"
+    @animationend="animationend"
   >
     <div class="app-modal__container w-full max-w-[696px] m-auto">
       <div class="relative">
