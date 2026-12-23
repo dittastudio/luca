@@ -112,6 +112,8 @@ export default defineNuxtConfig({
     public: {
       STORYBLOK_TOKEN: process.env.NUXT_STORYBLOK_TOKEN,
       STORYBLOK_VERSION: process.env.NUXT_STORYBLOK_VERSION,
+      // Local dev only: set to true in .env to skip the splash cover
+      HIDE_COVER: process.env.NUXT_PUBLIC_HIDE_COVER === 'true',
     },
   },
   vite: {

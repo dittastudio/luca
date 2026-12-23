@@ -22,3 +22,10 @@ NUXT_MAILCHIMP_API_KEY=<VALUE>
 NUXT_MAILCHIMP_LIST_ID=<VALUE>
 NUXT_MAILCHIMP_SERVER=<VALUE>
 ```
+
+### Optional .env
+
+```env
+# Skip the splash cover while developing locally. Never set it on Netlify.
+NUXT_PUBLIC_HIDE_COVER=true
+```
