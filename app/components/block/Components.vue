@@ -10,6 +10,9 @@ const { content } = defineProps<Props>()
 const route = useRoute()
 const isHome = computed(() => ['/', '/home'].includes(route.path))
 const inStory = useInStory()
+
+// The /stories list stays mounted under an open story; only the story's first block gets priority then.
+const isPriority = (index: number) => index === 0 && (inStory || !isStoryRoute(route))
 </script>
 
 <template>
@@ -31,37 +34,37 @@ const inStory = useInStory()
       <BlockCard
         v-else-if="block.component === 'block_card'"
         :block="block"
-        :priority="index === 0"
+        :priority="isPriority(index)"
       />
 
       <BlockCardEditorial
         v-else-if="block.component === 'block_card_editorial'"
         :block="block"
-        :priority="index === 0"
+        :priority="isPriority(index)"
       />
 
       <BlockCarousel
         v-else-if="block.component === 'block_carousel'"
         :block="block"
-        :priority="index === 0"
+        :priority="isPriority(index)"
       />
 
       <BlockGallery
         v-else-if="block.component === 'block_gallery'"
         :block="block"
-        :priority="index === 0"
+        :priority="isPriority(index)"
       />
 
       <BlockMedia
         v-else-if="block.component === 'block_media'"
         :block="block"
-        :priority="index === 0"
+        :priority="isPriority(index)"
       />
 
       <BlockMenus
         v-else-if="block.component === 'block_menus'"
         :block="block"
-        :priority="index === 0"
+        :priority="isPriority(index)"
       />
 
       <BlockPlayer
@@ -72,7 +75,7 @@ const inStory = useInStory()
       <BlockSplit
         v-else-if="block.component === 'block_split'"
         :block="block"
-        :priority="index === 0"
+        :priority="isPriority(index)"
       />
 
       <BlockText
