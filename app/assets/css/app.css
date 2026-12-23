@@ -29,8 +29,8 @@
 
   --spacing: 5px;
 
-  --font-heading: 'American Grotesk', sans-serif, system-ui;
-  --font-body: Magister, serif, system-ui;
+  --font-heading: 'American Grotesk', 'American Grotesk Fallback', sans-serif;
+  --font-body: Magister, 'Magister Fallback', serif;
 
   --text-10: 0.625rem; /* 10px */
   --text-12: 0.75rem; /* 12px */
