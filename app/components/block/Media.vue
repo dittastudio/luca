@@ -23,12 +23,7 @@ const columnSpan = computed(() => Number(block.column_end) - Number(block.column
         :asset="block.media"
         :ratio="block.ratio"
         :priority="priority"
-        :sizes="`
-          xs:100vw
-          sm:100vw
-          md:${(columnSpan / 12) * 100}vw
-          3xl:${(columnSpan / 12) * 1800}px
-        `"
+        :sizes="columnSizes(columnSpan)"
       />
 
       <MediaVideo

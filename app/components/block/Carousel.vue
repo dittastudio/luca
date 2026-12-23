@@ -66,19 +66,7 @@ const slides = computed(() =>
                   class="h-full rounded-xs"
                   :asset="item.media"
                   :priority="priority && slideIndex === 0"
-                  :sizes="
-                    block.two_per_slide
-                      ? `
-                      xs:50vw
-                      md:${(5 / 12) * 100}vw
-                      3xl:${(5 / 12) * 1800}px
-                    `
-                      : `
-                      xs:100vw
-                      md:${(10 / 12) * 100}vw
-                      3xl:${(10 / 12) * 1800}px
-                    `
-                  "
+                  :sizes="block.two_per_slide ? columnSizes(5, '50vw') : columnSizes(10)"
                 />
 
                 <MediaVideo

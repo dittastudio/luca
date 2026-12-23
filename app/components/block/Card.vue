@@ -52,12 +52,7 @@ const swiperOptions: SwiperOptions = {
                       :asset="slide"
                       :ratio="block.ratio"
                       :priority="priority && index === 0"
-                      :sizes="`
-                        xs:100vw
-                        sm:100vw
-                        md:${(Number(columnSpan) / 12) * 100}vw
-                        3xl:${(Number(columnSpan) / 12) * 1800}px
-                      `"
+                      :sizes="columnSizes(columnSpan)"
                     />
 
                     <MediaVideo

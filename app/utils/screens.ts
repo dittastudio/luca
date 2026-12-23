@@ -17,3 +17,11 @@ export const getMediaQuery = (breakpoint: string): string => {
 
   return isMax ? `(max-width: ${value - 1}px)` : `(min-width: ${value}px)`
 }
+
+// Image `sizes` for media spanning `span` of the 12 grid columns from md up, capped at the 1800px max width.
+// Below md it takes `mobileWidth` (full width unless the layout splits it).
+export const columnSizes = (span: number, mobileWidth = '100vw'): string => {
+  const fraction = span / 12
+
+  return `xs:${mobileWidth} sm:${mobileWidth} md:${fraction * 100}vw 3xl:${fraction * 1800}px`
+}

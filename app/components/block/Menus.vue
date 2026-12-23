@@ -52,12 +52,7 @@ const getMenus = computed(() => {
         :asset="block.media"
         ratio="5:2"
         :priority="priority"
-        :sizes="`
-          xs:100vw
-          sm:100vw
-          md:${(10 / 12) * 100}vw
-          3xl:${(10 / 12) * 1800}px
-        `"
+        :sizes="columnSizes(10)"
       />
     </div>
 

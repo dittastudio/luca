@@ -27,12 +27,7 @@ const inStory = useInStory()
         :asset="block.media"
         :ratio="block.ratio"
         :priority="priority"
-        :sizes="`
-          xs:100vw
-          sm:100vw
-          md:${(5 / 12) * 100}vw
-          3xl:${(5 / 12) * 1800}px
-        `"
+        :sizes="columnSizes(5)"
       />
 
       <MediaVideo
