@@ -8,7 +8,17 @@ const isHidden = ref(false)
 
 const footer = ref<HTMLElement | null>(null)
 
+// The mobile fade is a CSS scroll-driven animation. Browsers without it fall back to tracking scroll here.
+const needsScrollFallback = ref(false)
+
+const { y, measure } = useScroll(() => (needsScrollFallback.value ? window : null))
+
 onMounted(() => {
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    needsScrollFallback.value = true
+    measure()
+  }
+
   footer.value = document.querySelector('footer')
 
   if (!footer.value || !isMd.value) return
@@ -27,12 +37,8 @@ onMounted(() => {
   )
 })
 
-const { y } = useScroll(window)
-
-const stylesOut = computed(() => {
-  if (import.meta.server || isMd.value) {
-    return { opacity: 1 }
-  }
+const fallbackStyles = computed(() => {
+  if (!needsScrollFallback.value || isMd.value) return undefined
 
   const scrollThreshold = window.innerHeight / 1.5
   const opacityValue = Math.max(0, Math.min(1, 1 - y.value / scrollThreshold))
@@ -50,8 +56,28 @@ const stylesOut = computed(() => {
     }"
   >
     <IconLucaLogo
-      class="w-(--app-logo-responsive-width) h-auto"
-      :style="stylesOut"
+      class="cover-logo__logo w-(--app-logo-responsive-width) h-auto"
+      :style="fallbackStyles"
     />
   </div>
 </template>
+
+<style scoped>
+@reference "@/assets/css/app.css";
+
+.cover-logo__logo {
+  @variant max-md {
+    @supports (animation-timeline: scroll()) {
+      animation: cover-logo-fade-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 66.667dvh;
+    }
+  }
+}
+
+@keyframes cover-logo-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+</style>
