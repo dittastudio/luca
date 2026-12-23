@@ -9,7 +9,7 @@ const { content } = defineProps<Props>()
 
 const route = useRoute()
 const isHome = computed(() => ['/', '/home'].includes(route.path))
-const isStory = computed(() => route.path.startsWith('/stories/'))
+const isStory = useInStory()
 </script>
 
 <template>

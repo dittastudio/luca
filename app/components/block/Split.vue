@@ -7,8 +7,7 @@ interface Props {
 
 const { block } = defineProps<Props>()
 const assetType = computed(() => storyblokAssetType(block.media?.filename || ''))
-const route = useRoute()
-const isStoryPage = computed(() => route.path.startsWith('/stories/') && route.path.length > 9) // Hack!
+const isStoryPage = useInStory()
 </script>
 
 <template>

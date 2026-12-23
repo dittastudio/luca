@@ -113,6 +113,7 @@
     --app-layer-one: 1;
     --app-layer-two: 2;
     --app-layer-three: 3;
+    --app-layer-four: 4;
 
     @variant sm {
       --app-grid: repeat(4, minmax(0, 1fr));

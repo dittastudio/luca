@@ -6,7 +6,7 @@ const router = useRouter()
 const routePath = computed(() => router.currentRoute.value.path)
 const story = await useStory<Settings>('/settings')
 const isHome = computed(() => ['/', '/home'].includes(routePath.value))
-const isStory = computed(() => routePath.value.startsWith('/stories/') && routePath.value.length > 9)
+const isStory = computed(() => router.currentRoute.value.name === 'stories-page')
 const isDev = import.meta.dev
 
 const globalClasses = computed(() => ({
@@ -45,7 +45,7 @@ if (isStory.value) {
           v-if="story"
           :items="story.content.navigation_new"
           :logo-hidden="isHome || isStory"
-          :reservation-hidden="isStory"
+          :details-hidden="isStory"
         />
       </template>
 

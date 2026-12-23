@@ -5,6 +5,8 @@ interface Props {
 
 const { isOpen = false } = defineProps<Props>()
 
+provideInStory()
+
 const onEsc = () => {
   if (isOpen) navigateTo('/stories')
 }
@@ -67,7 +69,7 @@ onBeforeUnmount(() => {
 
   isolation: isolate;
   position: fixed;
-  z-index: 20;
+  z-index: var(--app-layer-four);
   top: 0;
   left: 0;
 

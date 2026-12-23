@@ -6,10 +6,10 @@ import IconMichelin from '@/assets/icons/michelin.svg'
 interface Props {
   items?: (Link | LinkGroup)[]
   logoHidden?: boolean
-  reservationHidden?: boolean
+  detailsHidden?: boolean
 }
 
-const { items = [], logoHidden, reservationHidden } = defineProps<Props>()
+const { items = [], logoHidden, detailsHidden } = defineProps<Props>()
 
 const prevScrollPos = ref<number>(0)
 const hasScrolled = ref<boolean>(false)
@@ -56,7 +56,7 @@ const headerClasses = computed<Record<string, boolean>>(() => ({
   'app-header--has-scrolled-up': hasScrolledUp.value,
   'app-header--has-scrolled-down': hasScrolledDown.value,
   'app-header--logo-hidden': logoHidden,
-  'app-header--reservation-hidden': reservationHidden,
+  'app-header--details-hidden': detailsHidden,
 }))
 
 const toggleNavigation = () => {
@@ -342,7 +342,7 @@ onUnmounted(() => {
     opacity 0.4s var(--ease-in),
     translate 0.4s var(--ease-in);
 
-  .app-header--has-scrolled:not(.app-header--is-open, .app-header--reservation-hidden) & {
+  .app-header--has-scrolled:not(.app-header--is-open, .app-header--details-hidden) & {
     translate: 0 0 0;
     opacity: 1;
     transition:
@@ -525,7 +525,7 @@ onUnmounted(() => {
 
   transition: opacity 0.5s var(--ease-smooth);
 
-  .app-header--reservation-hidden & {
+  .app-header--details-hidden & {
     opacity: 0;
     pointer-events: none;
     transition-duration: 0.2s;

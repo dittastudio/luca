@@ -8,10 +8,9 @@ interface Props {
 
 const { themes = [] } = defineProps<Props>()
 
-const route = useRoute()
 const segment = themes.length === 0 ? 0 : 100 / themes.length
 const itemRefs = ref<HTMLDivElement[]>([])
-const isStoryPage = computed(() => route.path.startsWith('/stories/') && route.path.length > 9) // Hack!
+const isStoryPage = useInStory()
 
 // Apply initial theme during SSR to prevent flicker
 const initialTheme = computed(() => {
@@ -54,7 +53,7 @@ onMounted(() => {
       background: initialTheme.value.background || 'green',
       text: initialTheme.value.text || 'white',
     })
-  } else if (!isStoryPage.value && !themes.length) {
+  } else if (!isStoryPage && !themes.length) {
     setAppTheme({
       background: 'green',
       text: 'white',
