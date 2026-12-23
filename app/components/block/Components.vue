@@ -8,7 +8,7 @@ interface Props {
 const { content } = defineProps<Props>()
 
 const route = useRoute()
-const isHome = computed(() => ['/', '/home'].includes(route.path))
+const isHome = computed(() => isHomeRoute(route.path))
 const inStory = useInStory()
 
 // The /stories list stays mounted under an open story; only the story's first block gets priority then.

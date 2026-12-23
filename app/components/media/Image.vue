@@ -80,6 +80,7 @@ onMounted(() => {
     :class="[attrs.class, `media-image--${state}`]"
   >
     <img
+      v-if="!priority"
       class="media-image__placeholder"
       :src="placeholder"
       :width="size.width"

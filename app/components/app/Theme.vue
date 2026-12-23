@@ -52,7 +52,7 @@ onMounted(() => {
       background: initialTheme.value.background || 'green',
       text: initialTheme.value.text || 'white',
     })
-  } else if (!themes.length) {
+  } else {
     setAppTheme({
       background: 'green',
       text: 'white',

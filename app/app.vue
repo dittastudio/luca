@@ -5,7 +5,7 @@ const route = useRoute()
 const router = useRouter()
 const routePath = computed(() => router.currentRoute.value.path)
 const story = await useStory<Settings>('/settings')
-const isHome = computed(() => ['/', '/home'].includes(routePath.value))
+const isHome = computed(() => isHomeRoute(routePath.value))
 const isStoryOpen = computed(() => isStoryRoute(router.currentRoute.value))
 const isDev = import.meta.dev
 const config = useRuntimeConfig()
