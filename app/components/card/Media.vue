@@ -39,7 +39,6 @@ const { title, headline } = defineProps<Props>()
 .card-media__media {
   @media (hover: hover) {
     @variant md {
-      will-change: filter;
       opacity: 1;
       filter: blur(0);
       transition: filter 0.7s var(--ease-smooth);

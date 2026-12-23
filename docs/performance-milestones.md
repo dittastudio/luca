@@ -1,6 +1,6 @@
 # Plan: Performance milestones
 
-Status: **milestones 1–5 done**. Milestones 6–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
+Status: **milestones 1–6 done**. Milestones 7–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
 
 ## 1. Load images from the server-rendered HTML ✅
 
@@ -44,9 +44,11 @@ We chose this over `<LazyBlockGallery>` / `<LazyBlockCarousel>` because `BlockCa
 
 We dropped the planned `font-size-adjust: from-font`. It measures the first available font, which is the fallback while the web font loads, so it does nothing for the swap. It also computes to a number that children inherit, which would rescale the headings to Magister's proportions.
 
-## 6. Scope `will-change` on card hover
+## 6. Scope `will-change` on card hover ✅
 
-`app/components/card/Media.vue` sets `will-change: filter` permanently on every card. Apply it only on hover, or drop it. Animating a 20px blur is costly to draw.
+**Problem.** `app/components/card/Media.vue` set `will-change: filter` permanently on every card at `md` and up, keeping a compositor layer alive for each card's media even when nothing was animating. Animating a 20px blur is costly to draw.
+
+**Done.** The `will-change` is dropped rather than moved to hover. The blur starts on the same `:hover` / `:focus` that would have set it, so it would give the browser no head start, and the browser promotes the layer for the transition anyway.
 
 ## 7. Move the mobile logo fade to CSS
 
