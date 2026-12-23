@@ -13,7 +13,7 @@ const attributes = {
   title: item?.title,
   rel: item?.rel,
   to: `${href?.trim().replace(/\/+$/, '')}${item?.anchor ? `#${item?.anchor}` : ''}`,
-  target: (item?.target ?? item?.linktype === 'asset') ? '_blank' : null,
+  target: item?.target ?? (item?.linktype === 'asset' ? '_blank' : null),
 }
 </script>
 
