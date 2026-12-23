@@ -49,14 +49,14 @@ const fallbackStyles = computed(() => {
 
 <template>
   <div
-    class="sticky top-0 -mt-(--app-cover-logo-height) z-(--app-layer-one) flex items-center justify-center w-full h-(--app-cover-logo-height) text-white pointer-events-none transition-opacity duration-300 ease-smooth max-md:drop-shadow-lg"
+    class="app-cover-logo sticky top-0 -mt-(--app-cover-logo-height) z-(--app-layer-one) flex items-center justify-center w-full h-(--app-cover-logo-height) text-white pointer-events-none transition-opacity duration-300 ease-smooth max-md:drop-shadow-lg"
     :class="{
       'opacity-100': !isHidden,
       'opacity-0': isHidden,
     }"
   >
     <IconLucaLogo
-      class="cover-logo__logo w-(--app-logo-responsive-width) h-auto"
+      class="app-cover-logo__logo w-(--app-logo-responsive-width) h-auto"
       :style="fallbackStyles"
     />
   </div>
@@ -65,17 +65,17 @@ const fallbackStyles = computed(() => {
 <style scoped>
 @reference "@/assets/css/app.css";
 
-.cover-logo__logo {
+.app-cover-logo__logo {
   @variant max-md {
     @supports (animation-timeline: scroll()) {
-      animation: cover-logo-fade-out linear both;
+      animation: app-cover-logo-fade-out linear both;
       animation-timeline: scroll(root);
       animation-range: 0 66.667dvh;
     }
   }
 }
 
-@keyframes cover-logo-fade-out {
+@keyframes app-cover-logo-fade-out {
   to {
     opacity: 0;
   }
