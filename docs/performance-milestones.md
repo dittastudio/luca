@@ -1,6 +1,6 @@
 # Plan: Performance milestones
 
-Status: **milestone 1 done**. Milestones 2–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
+Status: **milestones 1–2 done**. Milestones 3–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
 
 ## 1. Load images from the server-rendered HTML ✅
 
@@ -18,12 +18,13 @@ Status: **milestone 1 done**. Milestones 2–8 not started. Taken from a Modern 
 
 **Done when:** the prerendered HTML for a page contains the hero image's `srcset` with `fetchpriority="high"`, images lower on the page use `loading="lazy"`, and the blur-up effect still shows.
 
-## 2. Take Swiper out of every page's bundle
+## 2. Take Swiper out of every page's bundle ✅
 
-`app/components/ui/Carousel.vue` imports Swiper statically, and `BlockComponents` references every block, so Swiper ships on every page. `onMounted` then waits a fixed 1000ms before setting it up.
+**Problem.** `app/components/ui/Carousel.vue` imported Swiper statically. It is used by `BlockCard`, `BlockCarousel` and `BlockGallery`, and `BlockComponents` references every block, so Swiper shipped in the main entry on every page. `onMounted` then waited a fixed 1000ms before setting it up.
 
-- Load Swiper with `await import('swiper')` in `onMounted` and remove the `wait(1000)`. Or render `<LazyBlockGallery>` and `<LazyBlockCarousel>` so those blocks only load on pages that use them.
-- Later, consider replacing `BlockCarousel` with a native CSS scroll-snap carousel (Modern Web Guidance `carousel` guide). Keep Swiper only where the Gallery needs the fade effect.
+**Done.** `UiCarousel` loads `swiper` and `swiper/modules` with `import()` in `onMounted`, and the `wait(1000)` is gone. A flag stops setup if the component unmounts while the import is in flight. Swiper's core (~64 KB) and modules (~86 KB) are now separate chunks that only load when a carousel mounts, and no prerendered page preloads them.
+
+We chose this over `<LazyBlockGallery>` / `<LazyBlockCarousel>` because `BlockCard` also uses the carousel and cards are on most pages. A native CSS scroll-snap carousel is not planned for now.
 
 ## 3. Stop the Gallery loading every slide at once
 
