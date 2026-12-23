@@ -149,11 +149,14 @@ watchEffect(
   width: 100%;
   height: 100%;
 
+  /* Sits behind the video in the wrapper's isolated stacking context, so the video needs no z-index of its own
+     and can't cover the mute toggle button */
   &::before {
     content: '';
     pointer-events: none;
 
     position: absolute;
+    z-index: -1;
     inset: 0;
 
     background-color: --alpha(var(--app-text-color) / 8%);
@@ -169,9 +172,6 @@ watchEffect(
 }
 
 .media-video__asset {
-  position: relative;
-  z-index: 1;
-
   display: block;
 
   width: 100%;
