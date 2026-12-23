@@ -10,9 +10,31 @@ interface Props {
 const { block, priority = false } = defineProps<Props>()
 const currentSlide = ref(1)
 
+// Fade stacks every slide in the viewport, so lazy loading alone would fetch them all at once.
+// Render media only for the active slide and its neighbours, and keep it once rendered so going back doesn't refetch.
+const renderedSlides = ref(new Set<number>())
+
 const setCurrentSlide = (slide: number) => {
   currentSlide.value = slide
 }
+
+watch(
+  currentSlide,
+  (slide) => {
+    const count = block.items?.length ?? 0
+
+    if (!count) {
+      return
+    }
+
+    const index = slide - 1
+
+    for (const offset of [-1, 0, 1]) {
+      renderedSlides.value.add((index + offset + count) % count)
+    }
+  },
+  { immediate: true },
+)
 
 const getMediaDimensions = (slide: Slide) => {
   if (validAspectRatio(slide.ratio)) {
@@ -52,7 +74,7 @@ const swiperOptions: SwiperOptions = {
           class="wrapper h-full py-(--app-header-height) bg-(--app-background-color) md:pt-[calc(var(--app-header-height)/1.5)] md:pb-[calc(var(--app-header-height)*0.85)]"
         >
           <div
-            v-if="slide?.media?.filename"
+            v-if="slide?.media?.filename && renderedSlides.has(index)"
             class="block-gallery__media-container h-full w-full flex items-center justify-center"
             :style="{
               '--media-w': getMediaDimensions(slide).width || undefined,

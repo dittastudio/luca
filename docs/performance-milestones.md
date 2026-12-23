@@ -1,6 +1,6 @@
 # Plan: Performance milestones
 
-Status: **milestones 1–2 done**. Milestones 3–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
+Status: **milestones 1–3 done**. Milestones 4–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
 
 ## 1. Load images from the server-rendered HTML ✅
 
@@ -26,9 +26,11 @@ Status: **milestones 1–2 done**. Milestones 3–8 not started. Taken from a Mo
 
 We chose this over `<LazyBlockGallery>` / `<LazyBlockCarousel>` because `BlockCard` also uses the carousel and cards are on most pages. A native CSS scroll-snap carousel is not planned for now.
 
-## 3. Stop the Gallery loading every slide at once
+## 3. Stop the Gallery loading every slide at once ✅
 
-With `effect: 'fade'`, all slides overlap, so each slide's observer reports it as visible and every image downloads together. Load only the active slide and its neighbours. Or, once milestone 1 is done, add `loading="lazy"` and `fetchpriority="low"` to slides that aren't showing.
+**Problem.** With `effect: 'fade'`, all slides overlap in the viewport, so every slide's image or video downloaded together. Native `loading="lazy"` doesn't help, since the browser sees every slide as visible.
+
+**Done.** `BlockGallery` renders a slide's media only for the active slide and its neighbours (wrapping, as the gallery loops), and keeps it once rendered so going back doesn't refetch. On an 8-slide gallery, the first load fetches 3 slides, and each step forward fetches one more.
 
 ## 4. Lazy-load oEmbed players
 
