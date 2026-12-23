@@ -109,7 +109,12 @@
     --app-header-height: 87px;
     --app-header-padding-y: --spacing(4);
 
-    /* Layers */
+    /* Layers
+     * one:   sticky cover logo (AppCoverLogo)
+     * two:   home page blocks after the first, so they scroll over the cover logo (BlockComponents)
+     * three: splash cover (AppCover, PageCover)
+     * four:  story modal, above the footer (AppStory)
+     */
     --app-layer-one: 1;
     --app-layer-two: 2;
     --app-layer-three: 3;

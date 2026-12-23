@@ -15,7 +15,7 @@ export async function useStory<T>(
   const resolvedQuery = query ?? useRoute().query
   const isPublished = config.public.STORYBLOK_VERSION === 'published'
 
-  // @storyblok/nuxt v12's client mis-resolves slugs with a leading slash after the first request
+  // @storyblok/api-client (v12) builds /v2/cdn/stories/${slug}, so a leading slash would request //home
   const { story, error } = await useAsyncStoryblok(storyblokSlug(slug).replace(/^\/+/, ''), {
     api: {
       version: isPublished ? 'published' : 'draft',

@@ -12,7 +12,7 @@ Status: **complete**. Milestones 1–7 done, and 8 closed with no change needed.
 - Put the real `src`, `srcset` and `sizes` in the SSR HTML. Below-the-fold images use native `loading="lazy"`.
 - Add a `priority` prop: eager loading and `fetchpriority="high"`. `BlockComponents` passes it to the first block only, and at most 1–2 images per page get it.
 - Keep the blurred placeholder, but don't use `NuxtImg`'s `placeholder` prop. That prop renders only the placeholder on the server and swaps to the main image in `onMounted` through `new Image()`. That's the same problem we have now, and it also ignores `loading="lazy"`. Render the placeholder as a separate layer under the real `<img>` instead, and fade the real image in on `@load`. `NuxtImg` re-emits `load` for images that finished before hydration.
-- Show images with no fade when JavaScript is off (`@media (scripting: none)`), and skip the fade under `prefers-reduced-motion`.
+- Show images with no fade when JavaScript is off: the SSR state is visible and only hydration arms the fade, so no `scripting` media query is needed. Skip the fade under `prefers-reduced-motion`.
 
 **Also fixed:** unprefixed `100vw` / `50vw` sizes were read by `@nuxt/image` as a 1px screen, adding useless `1w`/`2w` srcset entries. They're now `xs:100vw` / `xs:50vw`.
 
