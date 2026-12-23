@@ -1,6 +1,6 @@
 # Plan: Performance milestones
 
-Status: **milestones 1–4 done**. Milestones 5–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
+Status: **milestones 1–5 done**. Milestones 6–8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
 
 ## 1. Load images from the server-rendered HTML ✅
 
@@ -36,9 +36,13 @@ We chose this over `<LazyBlockGallery>` / `<LazyBlockCarousel>` because `BlockCa
 
 **Done.** `server/api/oembed.post.ts` sets `loading="lazy"` on the player iframe next to the `src` rewrite, so YouTube, Vimeo, SoundCloud and Mixcloud players below the fold load only when scrolled near. An autoplaying player below the fold now starts when it comes into view.
 
-## 5. Keep text steady while the web fonts load
+## 5. Keep text steady while the web fonts load ✅
 
-All fonts use `font-display: swap` and nothing matches the fallback font's size to the web font. Add `font-size-adjust: from-font` to `body` (all major browsers since 2024). Also drop `system-ui` after the generic `serif` or `sans-serif` in the font stacks, where it is never used. The three font preloads are fine.
+**Problem.** All fonts use `font-display: swap` and nothing matched the fallback font's size to the web font, so text reflowed when Magister and American Grotesk arrived. The stacks also ended in `system-ui` after the generic `serif` / `sans-serif`, where it is never used.
+
+**Done.** `app/assets/css/fonts.css` adds metric-matched fallback faces next to the web fonts: `Magister Fallback` (Times New Roman, with its own italic face) and `American Grotesk Fallback` (Arial), using `size-adjust` and ascent/descent overrides. The font stacks in `app.css` list them before the generic family, and `system-ui` is gone. The values were measured by trying `@nuxt/fonts` (fontaine) on the `.woff2` files. We kept them by hand and didn't keep the module: it gave each face's fallback no `font-style`, so the italic metrics overrode the regular ones, and it stripped any hand-written Magister `@font-face` from the bundled CSS. If a font file changes, measure it again.
+
+We dropped the planned `font-size-adjust: from-font`. It measures the first available font, which is the fallback while the web font loads, so it does nothing for the swap. It also computes to a number that children inherit, which would rescale the headings to Magister's proportions.
 
 ## 6. Scope `will-change` on card hover
 

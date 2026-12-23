@@ -64,7 +64,6 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://a2.storyblok.com' },
         { rel: 'manifest', href: '/site.webmanifest' },
         { rel: 'preload', type: 'font/woff2', href: '/fonts/Magister-Regular.woff2', as: 'font', crossorigin: '' },
-        { rel: 'preload', type: 'font/woff2', href: '/fonts/Magister-Italic.woff2', as: 'font', crossorigin: '' },
         {
           rel: 'preload',
           type: 'font/woff2',
