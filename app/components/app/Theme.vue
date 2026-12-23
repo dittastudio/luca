@@ -10,7 +10,6 @@ const { themes = [] } = defineProps<Props>()
 
 const segment = themes.length === 0 ? 0 : 100 / themes.length
 const itemRefs = ref<HTMLDivElement[]>([])
-const isStoryPage = useInStory()
 
 // Apply initial theme during SSR to prevent flicker
 const initialTheme = computed(() => {
@@ -53,7 +52,7 @@ onMounted(() => {
       background: initialTheme.value.background || 'green',
       text: initialTheme.value.text || 'white',
     })
-  } else if (!isStoryPage && !themes.length) {
+  } else if (!themes.length) {
     setAppTheme({
       background: 'green',
       text: 'white',
