@@ -80,9 +80,14 @@ watch(
   { immediate: true },
 )
 
-watch(src, () => {
-  loaded.value = (video.value?.readyState ?? 0) >= HTMLMediaElement.HAVE_CURRENT_DATA
-})
+// post flush: read readyState after the new src is on the element, which resets it for a swapped video
+watch(
+  src,
+  () => {
+    loaded.value = (video.value?.readyState ?? 0) >= HTMLMediaElement.HAVE_CURRENT_DATA
+  },
+  { flush: 'post' },
+)
 
 watchEffect(
   () => {
