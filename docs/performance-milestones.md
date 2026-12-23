@@ -1,6 +1,6 @@
 # Plan: Performance milestones
 
-Status: **milestones 1–7 done**. Milestone 8 not started. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
+Status: **complete**. Milestones 1–7 done, and 8 closed with no change needed. Taken from a Modern Web Guidance audit in December 2026, ordered by expected impact. `legacy-scan` found no legacy patterns, so these are all findings from a manual review.
 
 ## 1. Load images from the server-rendered HTML ✅
 
@@ -56,9 +56,11 @@ We dropped the planned `font-size-adjust: from-font`. It measures the first avai
 
 **Done.** On mobile, the logo fades with a scroll-driven animation (`animation-timeline: scroll(root)`, over the first `66.667dvh` of scroll, the same distance as the old `innerHeight / 1.5`) inside `@supports (animation-timeline: scroll())`. Browsers without support fall back to the JavaScript fade: `useScroll` only gets the window as its target when `CSS.supports` fails, so supporting browsers attach no scroll listener. Checked in Chrome: opacity 1 at the top, about 0.5 a third of the way, 0 at two thirds, no inline opacity, and the desktop footer fade still works.
 
-## 8. Background video details
+## 8. Background video details (closed, no change)
 
-In `app/components/media/Video.vue`, add `width` and `height` attributes so the layout doesn't shift, and don't autoplay under `prefers-reduced-motion: reduce`. Keep the IntersectionObserver: native `loading="lazy"` on `<video>` is still Chrome and Edge only.
+**Planned:** in `app/components/media/Video.vue`, add `width` and `height` attributes so the layout doesn't shift, and don't autoplay under `prefers-reduced-motion: reduce`.
+
+**Closed without changes.** The layout is already held steady: the wrapper reserves space with CSS `aspect-ratio` (the CMS ratio, or 16:9 until the video's metadata gives its own), and the `<video>` fills it, so `width` / `height` attributes would add nothing. We decided not to make the reduced-motion change. The videos have no play controls, so turning off autoplay would leave those visitors no way to play them. The IntersectionObserver stays, because native `loading="lazy"` on `<video>` is still Chrome and Edge only.
 
 ## Optional
 
