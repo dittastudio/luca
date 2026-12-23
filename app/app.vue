@@ -6,7 +6,7 @@ const router = useRouter()
 const routePath = computed(() => router.currentRoute.value.path)
 const story = await useStory<Settings>('/settings')
 const isHome = computed(() => ['/', '/home'].includes(routePath.value))
-const isStory = computed(() => router.currentRoute.value.name === 'stories-page')
+const isStoryOpen = computed(() => isStoryRoute(router.currentRoute.value))
 const isDev = import.meta.dev
 
 const globalClasses = computed(() => ({
@@ -32,7 +32,7 @@ useState<string | null>('dropdownOpen', () => null)
 useState<boolean>('coverVisible', () => true)
 useNavigation(false)
 
-if (isStory.value) {
+if (isStoryOpen.value) {
   splashSeen.value = true
 }
 </script>
@@ -44,8 +44,8 @@ if (isStory.value) {
         <AppHeader
           v-if="story"
           :items="story.content.navigation_new"
-          :logo-hidden="isHome || isStory"
-          :details-hidden="isStory"
+          :logo-hidden="isHome || isStoryOpen"
+          :details-hidden="isStoryOpen"
         />
       </template>
 

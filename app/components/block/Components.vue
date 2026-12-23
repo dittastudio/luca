@@ -9,13 +9,13 @@ const { content } = defineProps<Props>()
 
 const route = useRoute()
 const isHome = computed(() => ['/', '/home'].includes(route.path))
-const isStory = useInStory()
+const inStory = useInStory()
 </script>
 
 <template>
   <div
     class="block-components"
-    :class="{ 'block-components--home': isHome, 'block-components--story': isStory }"
+    :class="{ 'block-components--home': isHome, 'block-components--story': inStory }"
   >
     <section
       v-for="(block, index) in content.blocks"

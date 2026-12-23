@@ -8,7 +8,7 @@ interface Props {
 
 const { block, priority = false } = defineProps<Props>()
 const assetType = computed(() => storyblokAssetType(block.media?.filename || ''))
-const isStoryPage = useInStory()
+const inStory = useInStory()
 </script>
 
 <template>
@@ -17,7 +17,7 @@ const isStoryPage = useInStory()
     class="block-split wrapper"
     :class="{
       'block-split--reverse': block?.reversed,
-      'block-split--story': isStoryPage,
+      'block-split--story': inStory,
     }"
   >
     <div class="block-split__picture">
@@ -55,7 +55,7 @@ const isStoryPage = useInStory()
       <div
         v-if="storyblokRichTextContent(block.text)"
         class="block-split__copy prose"
-        :class="{ 'prose--large': !isStoryPage }"
+        :class="{ 'prose--large': !inStory }"
       >
         <StoryblokText :html="block.text" />
       </div>

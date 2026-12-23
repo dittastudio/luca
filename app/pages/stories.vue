@@ -2,6 +2,7 @@
 import type { Page } from '#storyblok-components'
 
 const route = useRoute()
+const isStoryOpen = computed(() => isStoryRoute(route))
 
 definePageMeta({
   // Stories open as an overlay on top of /stories (a child route that inherits this meta), so keep the list's
@@ -33,13 +34,13 @@ useSeoMeta({
     v-if="story"
     :themes="story.content.themes"
   >
-    <AppStory :is-open="route.name === 'stories-page'">
+    <AppStory :is-open="isStoryOpen">
       <Transition
         name="fade"
         mode="out-in"
       >
         <div
-          v-if="route.name === 'stories-page'"
+          v-if="isStoryOpen"
           :key="route.fullPath"
         >
           <Suspense>
