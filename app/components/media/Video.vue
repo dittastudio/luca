@@ -4,7 +4,7 @@ import { useIntersectionObserver } from '@vueuse/core'
 
 interface Props {
   asset: StoryblokAsset
-  ratio?: Luca.TAspectRatios | string | number
+  ratio?: string | number
   hasAudio?: boolean
   active?: boolean
 }
@@ -30,7 +30,7 @@ const aspectRatio = computed(() => {
     return `${ratio}`
   }
 
-  const [width, height] = ratio.split(':').map(Number)
+  const { width, height } = ratioDimensions(ratio)
 
   if (width && height) {
     return `${width} / ${height}`
@@ -45,9 +45,22 @@ const onLoadedMetadata = () => {
   }
 }
 
-const onLoaded = () => {
+const onSettled = () => {
   loaded.value = true
 }
+
+// shared by both <video> elements, which differ only in ref and muted.
+// Static boolean attributes are '' to match what the template compiler emits.
+const videoProps = computed(() => ({
+  class: 'media-video__asset',
+  src: src.value,
+  playsinline: '',
+  autoplay: '',
+  loop: '',
+  onLoadedmetadata: onLoadedMetadata,
+  onLoadeddata: onSettled,
+  onError: onSettled,
+}))
 
 useIntersectionObserver(
   video,
@@ -106,30 +119,16 @@ watchEffect(
     >
       <video
         ref="video"
-        class="media-video__asset"
-        :src="src"
-        playsinline
-        autoplay
+        v-bind="videoProps"
         :muted="isMuted"
-        loop
-        @loadedmetadata="onLoadedMetadata"
-        @loadeddata="onLoaded"
-        @error="onLoaded"
       />
     </UiMuteToggle>
 
     <video
       v-else
       ref="video"
-      class="media-video__asset"
-      :src="src"
-      playsinline
-      autoplay
+      v-bind="videoProps"
       muted
-      loop
-      @loadedmetadata="onLoadedMetadata"
-      @loadeddata="onLoaded"
-      @error="onLoaded"
     />
   </div>
 </template>

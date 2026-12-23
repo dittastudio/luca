@@ -51,7 +51,7 @@ const imgAttrs = computed(() => {
   return rest
 })
 
-const onLoad = () => {
+const onSettled = () => {
   state.value = 'loaded'
 }
 
@@ -100,8 +100,8 @@ onMounted(() => {
       :alt="alt ?? asset.alt ?? ''"
       :loading="loading"
       :fetchpriority="priority ? 'high' : undefined"
-      @load="onLoad"
-      @error="onLoad"
+      @load="onSettled"
+      @error="onSettled"
     />
   </div>
 </template>

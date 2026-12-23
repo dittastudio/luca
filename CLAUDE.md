@@ -35,7 +35,7 @@ Required `.env` vars (see README.md): `NUXT_STORYBLOK_TOKEN`, `NUXT_STORYBLOK_VE
   - `card/`, `media/`, `ui/`, `appearance/`, `form/`, `tool/` — presentational/reusable building blocks
 - **Storyblok helpers** in `app/utils/storyblok.ts` (Nuxt auto-imports everything in `app/utils/**` as globals, not composables): `storyblokImage`/`storyblokImageUrlUpdate` build/transform asset URLs (and rewrite `a.storyblok.com` → `a2.storyblok.com`), `storyblokAssetType` classifies filenames, `storyblokSlug` normalizes routes (`/` → `/home`), `determineHref` resolves a Storyblok multilink (story/email/other) to a usable `href`.
 - `app/utils/maps.ts`, `helpers.ts`, `screens.ts` hold Tailwind grid-class lookup tables, generic helpers (aspect ratio math, array chunking, delay helpers), and responsive breakpoint utilities backing `useAtMedia`.
-- Custom global types live under the `Luca` namespace in `types/app.d.ts` (e.g. `Luca.ImageTransformOptions`, `Luca.TAspectRatios`) and are used unqualified across components/utils.
+- Custom global types live under the `Luca` namespace in `app/types/app.d.ts` (e.g. `Luca.ImageTransformOptions`, `Luca.ImageDimensions`) and are used unqualified across components/utils.
 - `server/api/` (Nitro): `sitemap.ts` builds the sitemap from Storyblok links for `@nuxtjs/sitemap`; `oembed.post.ts` proxies oEmbed lookups for SoundCloud/Mixcloud/Vimeo/YouTube and rewrites the returned iframe `src` with extra player params; `mailchimp.ts` handles newsletter signup with zod validation and an "already subscribed" branch.
 - Images go through `@nuxt/image` with a custom Storyblok provider (base URL `a2.storyblok.com`); use the manual transform helpers in `app/utils/storyblok.ts` for cases outside `@nuxt/image`.
 
