@@ -8,10 +8,8 @@ interface Props {
 
 const { themes = [] } = defineProps<Props>()
 
-const route = useRoute()
 const segment = themes.length === 0 ? 0 : 100 / themes.length
 const itemRefs = ref<HTMLDivElement[]>([])
-const isStoryPage = computed(() => route.path.startsWith('/stories/') && route.path.length > 9) // Hack!
 
 // Apply initial theme during SSR to prevent flicker
 const initialTheme = computed(() => {
@@ -54,8 +52,7 @@ onMounted(() => {
       background: initialTheme.value.background || 'green',
       text: initialTheme.value.text || 'white',
     })
-  }
-  else if (!isStoryPage.value && !themes.length) {
+  } else if (!themes.length) {
     setAppTheme({
       background: 'green',
       text: 'white',
@@ -75,18 +72,13 @@ useIntersectionObserver(
   itemRefs,
   (entries) => {
     entries.forEach((entry) => {
-      if (
-        entry.isIntersecting
-        && entry.target instanceof HTMLDivElement
-        && entry.target.dataset.theme
-      ) {
+      if (entry.isIntersecting && entry.target instanceof HTMLDivElement && entry.target.dataset.theme) {
         try {
           const theme = JSON.parse(entry.target.dataset.theme) as Luca.Theme
           if (theme.background && theme.text) {
             setAppTheme(theme)
           }
-        }
-        catch (error) {
+        } catch (error) {
           console.warn('Failed to parse theme data:', error)
         }
       }

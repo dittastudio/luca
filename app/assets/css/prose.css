@@ -2,7 +2,6 @@
   .prose {
     & :is(* + h1, * + h2, * + h3, * + h4, * + h5, * + h6, * + p, * + ul, * + ol) {
       margin-block-start: --spacing(4);
-
     }
 
     & :is(h1 + h5, h2 + h5, h3 + h5, h4 + h5) {
@@ -65,7 +64,8 @@
       }
     }
 
-    ul, ol {
+    ul,
+    ol {
       display: inline-block;
       padding-block: --spacing(4);
       text-align: left;

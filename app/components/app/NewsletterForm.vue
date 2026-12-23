@@ -8,21 +8,9 @@ const message = ref('')
 
 const validationSchema = toTypedSchema(
   z.object({
-    fname: z
-      .string()
-      .trim()
-      .min(1, 'Please provide your first name')
-      .default(''),
-    lname: z
-      .string()
-      .trim()
-      .min(1, 'Please provide your last name')
-      .default(''),
-    email: z
-      .email({ message: 'Email address must be valid' })
-      .trim()
-      .min(6, 'Please provide your email')
-      .default(''),
+    fname: z.string().trim().min(1, 'Please provide your first name').default(''),
+    lname: z.string().trim().min(1, 'Please provide your last name').default(''),
+    email: z.email({ message: 'Email address must be valid' }).trim().min(6, 'Please provide your email').default(''),
   }),
 )
 
@@ -45,18 +33,19 @@ const onSubmit = async () => {
       return
     }
 
-    const send = async () => await $fetch('/api/mailchimp', {
-      method: 'post',
-      body: {
-        fname: fname.value.trim(),
-        lname: lname.value.trim(),
-        email: email.value.trim(),
-      },
-    })
+    const send = async () =>
+      await $fetch('/api/mailchimp', {
+        method: 'post',
+        body: {
+          fname: fname.value.trim(),
+          lname: lname.value.trim(),
+          email: email.value.trim(),
+        },
+      })
 
     loading.value = true
 
-    const response = (await requestDelay(send()))
+    const response = await requestDelay(send())
 
     message.value = response.statusMessage
 
@@ -64,11 +53,9 @@ const onSubmit = async () => {
     if (response?.statusCode === 200) {
       resetForm()
     }
-  }
-  catch (error: any) {
+  } catch (error: any) {
     message.value = error.statusMessage
-  }
-  finally {
+  } finally {
     loading.value = false
   }
 }
@@ -150,13 +137,9 @@ const onSubmit = async () => {
         class="app-footer-form__submit type-h6"
         type="submit"
       >
-        <template v-if="loading">
-          Please wait&hellip;
-        </template>
+        <template v-if="loading"> Please wait&hellip; </template>
 
-        <template v-else>
-          Submit
-        </template>
+        <template v-else> Submit </template>
       </button>
 
       <p

@@ -19,15 +19,12 @@ useSeoMeta({
 </script>
 
 <template>
-  <AppTheme
-    v-if="story"
-    :themes="story.content.themes"
-  >
+  <div v-if="story">
     <PageCover
       v-if="story.content.cover_message"
       :message="story.content.cover_message"
     />
 
     <BlockComponents :content="story.content" />
-  </AppTheme>
+  </div>
 </template>

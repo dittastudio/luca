@@ -36,12 +36,8 @@ const storyblokImageUrlUpdate = (url: string | null) => {
   return url.replace('//a.storyblok.com', '//a2.storyblok.com')
 }
 
-const storyblokImage = (
-  filename: string | null | undefined,
-  options?: Luca.ImageTransformOptions | undefined,
-): string => {
-  if (!filename?.length)
-    return ''
+const storyblokImage = (filename: string | null | undefined, options?: Luca.ImageTransformOptions): string => {
+  if (!filename?.length) return ''
 
   const settings: Luca.ImageTransformOptions = {
     width: 0,
@@ -58,26 +54,25 @@ const storyblokImage = (
   }
 
   const filters: string = Object.values(filterProperties)
-    .map(item => item.trim())
-    .filter(item => item.length)
+    .map((item) => item.trim())
+    .filter((item) => item.length)
     .join('')
 
-  const transforms = `m/${settings.width}x${settings.height}${
-    settings.smart ? '/smart' : ''
-  }/filters${filters}`
+  const transforms = `m/${settings.width}x${settings.height}${settings.smart ? '/smart' : ''}/filters${filters}`
   const path = storyblokImageUrlUpdate(`${filename}/${transforms}`)
 
   return path
 }
 
-const storyblokRichTextContent = (richtext: StoryblokRichTextDoc | undefined): boolean => Boolean(richtext?.content?.[0]?.content?.length)
+const storyblokRichTextContent = (richtext: StoryblokRichTextDoc | undefined): boolean => {
+  const firstNode = richtext?.content?.[0]
 
-const storyblokSlug = (path: string): string =>
-  ['/', ''].includes(path) ? '/home' : path.replace(/\/+$/, '')
+  return Boolean(firstNode && 'content' in firstNode && firstNode.content?.length)
+}
 
-const storyblokImageDimensions = (
-  filename: string | null | undefined,
-): { width: number, height: number } => {
+const storyblokSlug = (path: string): string => (['/', ''].includes(path) ? '/home' : path.replace(/\/+$/, ''))
+
+const storyblokImageDimensions = (filename: string | null | undefined): { width: number; height: number } => {
   if (!filename?.length) {
     return {
       width: 0,

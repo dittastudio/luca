@@ -3,12 +3,12 @@ import type { BlockSplit } from '#storyblok-components'
 
 interface Props {
   block: BlockSplit
+  priority?: boolean
 }
 
-const { block } = defineProps<Props>()
+const { block, priority = false } = defineProps<Props>()
 const assetType = computed(() => storyblokAssetType(block.media?.filename || ''))
-const route = useRoute()
-const isStoryPage = computed(() => route.path.startsWith('/stories/') && route.path.length > 9) // Hack!
+const inStory = useInStory()
 </script>
 
 <template>
@@ -17,7 +17,7 @@ const isStoryPage = computed(() => route.path.startsWith('/stories/') && route.p
     class="block-split wrapper"
     :class="{
       'block-split--reverse': block?.reversed,
-      'block-split--story': isStoryPage,
+      'block-split--story': inStory,
     }"
   >
     <div class="block-split__picture">
@@ -26,12 +26,8 @@ const isStoryPage = computed(() => route.path.startsWith('/stories/') && route.p
         class="block-split__media"
         :asset="block.media"
         :ratio="block.ratio"
-        :sizes="`
-          100vw
-          sm:100vw
-          md:${(5 / 12 * 100)}vw
-          3xl:${(5 / 12 * 1800)}px
-        `"
+        :priority="priority"
+        :sizes="columnSizes(5)"
       />
 
       <MediaVideo
@@ -54,7 +50,7 @@ const isStoryPage = computed(() => route.path.startsWith('/stories/') && route.p
       <div
         v-if="storyblokRichTextContent(block.text)"
         class="block-split__copy prose"
-        :class="{ 'prose--large': !isStoryPage }"
+        :class="{ 'prose--large': !inStory }"
       >
         <StoryblokText :html="block.text" />
       </div>

@@ -65,11 +65,7 @@ watch(
               :style="`--link-index: ${index}`"
             >
               <StoryblokLink
-                :class="[
-                  'app-header-dropdown__link',
-                  'type-italic-mask',
-                  'block w-full user-select-none',
-                ]"
+                :class="['app-header-dropdown__link', 'type-italic-mask', 'block w-full user-select-none']"
                 active-class="app-header-dropdown__link--is-active"
                 :item="item.link"
                 :title="item.title"

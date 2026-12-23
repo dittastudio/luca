@@ -6,8 +6,9 @@ const router = useRouter()
 const routePath = computed(() => router.currentRoute.value.path)
 const story = await useStory<Settings>('/settings')
 const isHome = computed(() => ['/', '/home'].includes(routePath.value))
-const isStory = computed(() => routePath.value.startsWith('/stories/') && routePath.value.length > 9)
+const isStoryOpen = computed(() => isStoryRoute(router.currentRoute.value))
 const isDev = import.meta.dev
+const config = useRuntimeConfig()
 
 const globalClasses = computed(() => ({
   'is-storyblok-editor': storyblokEditor(route.query),
@@ -20,21 +21,15 @@ useHead({
 })
 
 useSeoMeta({
-  titleTemplate: title => (title ? `${title} - LUCA` : 'LUCA'),
+  titleTemplate: (title) => (title ? `${title} - LUCA` : 'LUCA'),
   robots: 'index, follow',
 })
-
-const splashSeen = useState('splashSeen', () => false)
 
 useState('reservationsOpen', () => false)
 useState('navigationOpen', () => false)
 useState<string | null>('dropdownOpen', () => null)
 useState<boolean>('coverVisible', () => true)
 useNavigation(false)
-
-if (isStory.value) {
-  splashSeen.value = true
-}
 </script>
 
 <template>
@@ -44,8 +39,8 @@ if (isStory.value) {
         <AppHeader
           v-if="story"
           :items="story.content.navigation_new"
-          :logo-hidden="isHome || isStory"
-          :reservation-hidden="isStory"
+          :logo-hidden="isHome || isStoryOpen"
+          :details-hidden="isStoryOpen"
         />
       </template>
 
@@ -81,7 +76,7 @@ if (isStory.value) {
     </AppLayout>
 
     <AppCover
-      v-if="story && story.content.cover_message && !splashSeen && !isDev"
+      v-if="story?.content.cover_message && !config.public.HIDE_COVER"
       :message="story.content.cover_message"
     />
   </div>

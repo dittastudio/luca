@@ -28,19 +28,4 @@ const colEndMap: Record<string, string> = {
   13: 'col-end-13',
 } as const
 
-const ratioMap: Record<string, string> = {
-  'auto': '',
-  '16:10': 'aspect-16/10',
-  '10:16': 'aspect-10/16',
-  '16:9': 'aspect-16/9',
-  '9:16': 'aspect-9/16',
-  '5:4': 'aspect-5/4',
-  '4:5': 'aspect-4/5',
-  '4:3': 'aspect-4/3',
-  '3:4': 'aspect-3/4',
-  '3:2': 'aspect-3/2',
-  '2:3': 'aspect-2/3',
-  '1:1': 'aspect-1/1',
-} as const
-
-export { colEndMap, colStartMap, ratioMap }
+export { colEndMap, colStartMap }

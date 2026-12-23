@@ -4,7 +4,7 @@
       <slot name="header" />
     </header>
 
-    <main class="z-1 flex-grow">
+    <main class="flex-grow">
       <slot name="main" />
     </main>
 

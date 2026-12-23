@@ -3,9 +3,10 @@ import type { BlockCardEditorial } from '#storyblok-components'
 
 interface Props {
   block: BlockCardEditorial
+  priority?: boolean
 }
 
-const { block } = defineProps<Props>()
+const { block, priority = false } = defineProps<Props>()
 const assetType = computed(() => storyblokAssetType(block.media?.filename || ''))
 const columnSpan = computed(() => Number(block.column_end) - Number(block.column_start))
 </script>
@@ -15,12 +16,7 @@ const columnSpan = computed(() => Number(block.column_end) - Number(block.column
     v-editable="block"
     class="wrapper md:grid md:grid-cols-(--app-grid) md:gap-(--app-inner-gutter)"
   >
-    <div
-      :class="[
-        colStartMap[block.column_start],
-        colEndMap[block.column_end],
-      ]"
-    >
+    <div :class="[colStartMap[block.column_start], colEndMap[block.column_end]]">
       <StoryblokLink
         class="group block"
         :item="block.link"
@@ -31,12 +27,8 @@ const columnSpan = computed(() => Number(block.column_end) - Number(block.column
             class="rounded-xs opacity-100 transition-opacity duration-500 ease-outQuart group-hover:opacity-80"
             :asset="block.media"
             :ratio="block.ratio"
-            :sizes="`
-              100vw
-              sm:100vw
-              md:${columnSpan / 12 * 100}vw
-              3xl:${columnSpan / 12 * 1800}px
-            `"
+            :priority="priority"
+            :sizes="columnSizes(columnSpan)"
           />
 
           <MediaVideo

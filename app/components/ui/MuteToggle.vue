@@ -20,20 +20,7 @@ const emit = defineEmits<Emits>()
     <slot />
 
     <button
-      class="
-        mute-toggle__button
-        group/button
-        flex
-        items-center
-        justify-center
-        absolute
-        right-0
-        bottom-0
-        p-4
-        transition-opacity
-        duration-300
-        ease-smooth
-      "
+      class="mute-toggle__button group/button flex items-center justify-center absolute right-0 bottom-0 p-4 transition-opacity duration-300 ease-smooth"
       :class="[
         {
           'opacity-100': muted,
@@ -46,19 +33,7 @@ const emit = defineEmits<Emits>()
       @click="emit('toggle')"
     >
       <span
-        class="
-          mute-toggle__button-inner
-          flex
-          items-center
-          justify-center
-          size-5
-          p-1
-          backdrop-blur-xs
-          rounded-full
-          transition-colors
-          duration-300
-          ease-out
-        "
+        class="mute-toggle__button-inner flex items-center justify-center size-5 p-1 backdrop-blur-xs rounded-full transition-colors duration-300 ease-out"
       >
         <svg
           class="mute-toggle__icon w-4.5 h-auto"
@@ -74,9 +49,13 @@ const emit = defineEmits<Emits>()
           />
 
           <g class="mute-toggle__waves">
-            <path d="M21.248 12.0003C21.248 9.54754 20.274 7.19485 18.5399 5.46023C18.2471 5.16732 18.2471 4.69254 18.5399 4.39968C18.8329 4.10686 19.3076 4.10683 19.6005 4.39968C21.6158 6.41561 22.748 9.14976 22.748 12.0003C22.7479 14.8506 21.6157 17.584 19.6005 19.5999C19.3076 19.8928 18.8329 19.8927 18.5399 19.5999C18.2473 19.307 18.2472 18.8322 18.5399 18.5393C20.2738 16.8048 21.2479 14.4528 21.248 12.0003Z" />
+            <path
+              d="M21.248 12.0003C21.248 9.54754 20.274 7.19485 18.5399 5.46023C18.2471 5.16732 18.2471 4.69254 18.5399 4.39968C18.8329 4.10686 19.3076 4.10683 19.6005 4.39968C21.6158 6.41561 22.748 9.14976 22.748 12.0003C22.7479 14.8506 21.6157 17.584 19.6005 19.5999C19.3076 19.8928 18.8329 19.8927 18.5399 19.5999C18.2473 19.307 18.2472 18.8322 18.5399 18.5393C20.2738 16.8048 21.2479 14.4528 21.248 12.0003Z"
+            />
 
-            <path d="M16.2538 11.9951C16.2538 10.8682 15.8064 9.78724 15.0097 8.99026C14.7168 8.69735 14.7168 8.22257 15.0097 7.92971C15.3026 7.63689 15.7774 7.63686 16.0702 7.92971C17.1482 9.008 17.7538 10.4704 17.7538 11.9951C17.7538 13.5198 17.1481 14.9823 16.0702 16.0606C15.7774 16.3532 15.3025 16.3533 15.0097 16.0606C14.7168 15.7677 14.7169 15.293 15.0097 15C15.8064 14.2031 16.2538 13.122 16.2538 11.9951Z" />
+            <path
+              d="M16.2538 11.9951C16.2538 10.8682 15.8064 9.78724 15.0097 8.99026C14.7168 8.69735 14.7168 8.22257 15.0097 7.92971C15.3026 7.63689 15.7774 7.63686 16.0702 7.92971C17.1482 9.008 17.7538 10.4704 17.7538 11.9951C17.7538 13.5198 17.1481 14.9823 16.0702 16.0606C15.7774 16.3532 15.3025 16.3533 15.0097 16.0606C14.7168 15.7677 14.7169 15.293 15.0097 15C15.8064 14.2031 16.2538 13.122 16.2538 11.9951Z"
+            />
           </g>
 
           <path
@@ -101,7 +80,11 @@ const emit = defineEmits<Emits>()
     opacity: 0.75;
     width: --spacing(80);
     height: --spacing(80);
-    background-image: radial-gradient(circle at bottom right, --alpha(var(--color-black) / 30%) 0%, --alpha(var(--color-black) / 0%) 15%);
+    background-image: radial-gradient(
+      circle at bottom right,
+      --alpha(var(--color-black) / 30%) 0%,
+      --alpha(var(--color-black) / 0%) 15%
+    );
     pointer-events: none;
     transition: opacity 0.3s var(--ease-out);
   }
