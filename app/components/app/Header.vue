@@ -457,16 +457,6 @@ onUnmounted(() => {
   }
 }
 
-.app-header__michelin {
-  opacity: 0;
-  transition: opacity 0.1s var(--ease-smooth);
-
-  .app-header--is-open & {
-    opacity: 1;
-    transition: opacity 0.5s var(--ease-outQuart) 0.5s;
-  }
-}
-
 .app-header__cta {
   opacity: 0;
   translate: 0 50% 0;
