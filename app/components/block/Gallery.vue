@@ -18,11 +18,10 @@ const setCurrentSlide = (slide: number) => {
   currentSlide.value = slide
 }
 
+// Also re-run when the slide count changes, e.g. a slide added in the Visual Editor
 watch(
-  currentSlide,
-  (slide) => {
-    const count = block.items?.length ?? 0
-
+  [currentSlide, () => block.items?.length ?? 0],
+  ([slide, count]) => {
     if (!count) {
       return
     }
