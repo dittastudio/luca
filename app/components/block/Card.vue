@@ -4,9 +4,10 @@ import type { SwiperOptions } from 'swiper/types'
 
 interface Props {
   block: BlockCard
+  priority?: boolean
 }
 
-const { block } = defineProps<Props>()
+const { block, priority = false } = defineProps<Props>()
 
 const getAssetType = (filename?: string | null) => storyblokAssetType(filename || '')
 const columnSpan = computed(() => Number(block.column_end) - Number(block.column_start))
@@ -43,15 +44,16 @@ const swiperOptions: SwiperOptions = {
                 :pagination="false"
                 :options="swiperOptions"
               >
-                <template #slide="{ slide }">
+                <template #slide="{ slide, index }">
                   <template v-if="slide?.filename">
                     <MediaImage
                       v-if="getAssetType(slide.filename) === 'image'"
                       class="rounded-xs"
                       :asset="slide"
                       :ratio="block.ratio"
+                      :priority="priority && index === 0"
                       :sizes="`
-                        100vw
+                        xs:100vw
                         sm:100vw
                         md:${(Number(columnSpan) / 12) * 100}vw
                         3xl:${(Number(columnSpan) / 12) * 1800}px

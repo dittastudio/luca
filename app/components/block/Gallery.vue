@@ -4,9 +4,10 @@ import type { BlockGallery, Slide } from '#storyblok-components'
 
 interface Props {
   block: BlockGallery
+  priority?: boolean
 }
 
-const { block } = defineProps<Props>()
+const { block, priority = false } = defineProps<Props>()
 const currentSlide = ref(1)
 
 const setCurrentSlide = (slide: number) => {
@@ -62,8 +63,9 @@ const swiperOptions: SwiperOptions = {
               v-if="storyblokAssetType(slide.media.filename) === 'image'"
               class="block-gallery__media rounded-xs"
               :asset="slide.media"
+              :priority="priority && index === 0"
               sizes="
-                100vw
+                xs:100vw
                 md:50vw
                 lg:50vw
                 xl:50vw

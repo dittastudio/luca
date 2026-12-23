@@ -3,9 +3,10 @@ import type { BlockMenus, LinkGroup, Settings } from '#storyblok-components'
 
 interface Props {
   block: BlockMenus
+  priority?: boolean
 }
 
-const { block } = defineProps<Props>()
+const { block, priority = false } = defineProps<Props>()
 
 const assetType = computed(() => storyblokAssetType(block.media?.filename || ''))
 
@@ -50,8 +51,9 @@ const getMenus = computed(() => {
         class="col-start-2 col-end-12 rounded-xs"
         :asset="block.media"
         ratio="5:2"
+        :priority="priority"
         :sizes="`
-          100vw
+          xs:100vw
           sm:100vw
           md:${(10 / 12) * 100}vw
           3xl:${(10 / 12) * 1800}px

@@ -5,9 +5,10 @@ import { useIntersectionObserver } from '@vueuse/core'
 
 interface Props {
   block: BlockCarousel
+  priority?: boolean
 }
 
-const { block } = defineProps<Props>()
+const { block, priority = false } = defineProps<Props>()
 const isVisible = ref(false)
 const container = ref<HTMLDivElement | null>(null)
 
@@ -52,7 +53,7 @@ const slides = computed(() =>
           :options="swiperOptions"
           :next-prev-shadow="true"
         >
-          <template #slide="{ slide }">
+          <template #slide="{ slide, index: slideIndex }">
             <div class="flex justify-between h-full bg-(--app-background-color)">
               <div
                 v-for="(item, index) in slide"
@@ -64,15 +65,16 @@ const slides = computed(() =>
                   v-if="item?.media?.filename && storyblokAssetType(item.media.filename) === 'image'"
                   class="h-full rounded-xs"
                   :asset="item.media"
+                  :priority="priority && slideIndex === 0"
                   :sizes="
                     block.two_per_slide
                       ? `
-                      50vw
+                      xs:50vw
                       md:${(5 / 12) * 100}vw
                       3xl:${(5 / 12) * 1800}px
                     `
                       : `
-                      100vw
+                      xs:100vw
                       md:${(10 / 12) * 100}vw
                       3xl:${(10 / 12) * 1800}px
                     `

@@ -3,9 +3,10 @@ import type { BlockSplit } from '#storyblok-components'
 
 interface Props {
   block: BlockSplit
+  priority?: boolean
 }
 
-const { block } = defineProps<Props>()
+const { block, priority = false } = defineProps<Props>()
 const assetType = computed(() => storyblokAssetType(block.media?.filename || ''))
 const isStoryPage = useInStory()
 </script>
@@ -25,8 +26,9 @@ const isStoryPage = useInStory()
         class="block-split__media"
         :asset="block.media"
         :ratio="block.ratio"
+        :priority="priority"
         :sizes="`
-          100vw
+          xs:100vw
           sm:100vw
           md:${(5 / 12) * 100}vw
           3xl:${(5 / 12) * 1800}px

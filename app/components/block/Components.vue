@@ -18,7 +18,7 @@ const isStory = useInStory()
     :class="{ 'block-components--home': isHome, 'block-components--story': isStory }"
   >
     <section
-      v-for="block in content.blocks"
+      v-for="(block, index) in content.blocks"
       :key="block._uid"
       class="block-components__item"
       :class="`block-components__item--${block.component}`"
@@ -31,31 +31,37 @@ const isStory = useInStory()
       <BlockCard
         v-else-if="block.component === 'block_card'"
         :block="block"
+        :priority="index === 0"
       />
 
       <BlockCardEditorial
         v-else-if="block.component === 'block_card_editorial'"
         :block="block"
+        :priority="index === 0"
       />
 
       <BlockCarousel
         v-else-if="block.component === 'block_carousel'"
         :block="block"
+        :priority="index === 0"
       />
 
       <BlockGallery
         v-else-if="block.component === 'block_gallery'"
         :block="block"
+        :priority="index === 0"
       />
 
       <BlockMedia
         v-else-if="block.component === 'block_media'"
         :block="block"
+        :priority="index === 0"
       />
 
       <BlockMenus
         v-else-if="block.component === 'block_menus'"
         :block="block"
+        :priority="index === 0"
       />
 
       <BlockPlayer
@@ -66,6 +72,7 @@ const isStory = useInStory()
       <BlockSplit
         v-else-if="block.component === 'block_split'"
         :block="block"
+        :priority="index === 0"
       />
 
       <BlockText
