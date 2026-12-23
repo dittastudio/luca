@@ -1,110 +1,110 @@
 <script lang="ts" setup>
 import type { StoryblokAsset } from '#storyblok-types'
-import { useIntersectionObserver } from '@vueuse/core'
 
 defineOptions({
   inheritAttrs: false,
 })
-
-const attrs = useAttrs() as { [key: string]: any }
 
 interface Props {
   asset: StoryblokAsset
   ratio?: string | number
   sizes: string
   alt?: string
-  lazy?: boolean
+  priority?: boolean
 }
 
-const { asset, ratio, sizes, lazy = true } = defineProps<Props>()
+const { asset, ratio, sizes, alt, priority = false } = defineProps<Props>()
 
-const container = ref<HTMLPictureElement | null>(null)
-const ready = ref(!lazy)
-const loaded = ref(!lazy)
+const attrs = useAttrs()
+const image = ref<{ imgEl: HTMLImageElement | null } | null>(null)
 
-const { width, height } = storyblokImageDimensions(asset.filename)
+// idle: shown as the browser loads it (SSR HTML, before hydration)
+// pending: hidden after hydration because it hadn't loaded yet, waiting to fade in
+// loaded: visible, placeholder fading out
+const state = ref<'idle' | 'pending' | 'loaded'>('idle')
 
-const ratioValid = validAspectRatio(ratio)
-const ratioFormat = ratio && ratioValid ? calculateAspectRatio(ratioDimensions(ratio).width, ratioDimensions(ratio).height) : calculateAspectRatio(width, height)
+const src = computed(() => storyblokImageUrlUpdate(asset.filename))
 
-const size = {
-  width: ratioDimensions(ratioFormat).width,
-  height: ratioDimensions(ratioFormat).height,
-}
+const size = computed(() => {
+  const { width, height } = storyblokImageDimensions(asset.filename)
+  const ratioFormat =
+    ratio && validAspectRatio(ratio)
+      ? calculateAspectRatio(ratioDimensions(ratio).width, ratioDimensions(ratio).height)
+      : calculateAspectRatio(width, height)
 
-const placeholder = storyblokImage(
-  asset.filename,
-  {
-    width: size.width,
-    height: size.height,
+  return ratioDimensions(ratioFormat)
+})
+
+const placeholder = computed(() =>
+  storyblokImage(asset.filename, {
+    width: size.value.width,
+    height: size.value.height,
     quality: 10,
-  },
+  }),
 )
 
-useIntersectionObserver(
-  container,
-  ([target], observerElement) => {
-    if (!target) {
-      return
-    }
+const loading = computed(() => (priority ? undefined : 'lazy'))
 
-    if (target.isIntersecting && !ready.value) {
-      ready.value = true
-      observerElement.disconnect()
-    }
-  },
-  { rootMargin: '0px 0px 0px 0px', threshold: 0 },
-)
+const imgAttrs = computed(() => {
+  const { class: _class, ...rest } = attrs
 
-const imgMain = useImage()
+  return rest
+})
 
-const imgInfo = computed(() => imgMain.getSizes(storyblokImageUrlUpdate(asset.filename), {
-  provider: 'storyblok',
-  sizes,
-  modifiers: {
-    width: size.width,
-    height: size.height,
-    quality: 80,
-  },
-}))
+const onSettled = () => {
+  state.value = 'loaded'
+}
 
-const { class: className, ...rest } = attrs
+onMounted(() => {
+  const el = image.value?.imgEl
 
-const imgAttrs = computed(() => ({
-  ...rest,
-  width: size.width,
-  height: size.height,
-  src: ready.value ? storyblokImageUrlUpdate(asset.filename) : '',
-  sizes: ready.value ? imgInfo.value.sizes : '',
-  srcset: ready.value ? imgInfo.value.srcset : '',
-  alt: attrs.value?.alt ?? asset.alt ?? '',
-}))
+  if (!el) {
+    return
+  }
+
+  if (el.complete) {
+    state.value = 'loaded'
+    return
+  }
+
+  // The image that matters most should show the moment it arrives, not fade in
+  if (!priority) {
+    state.value = 'pending'
+  }
+})
 </script>
 
 <template>
-  <picture
-    ref="container"
+  <div
     class="media-image"
-    :class="className"
+    :class="[attrs.class, `media-image--${state}`]"
   >
     <img
-      v-bind="imgAttrs"
-      class="media-image__asset"
-      :class="[{ 'is-loaded': loaded, 'is-lazy': lazy }]"
-      :loading="lazy ? 'eager' : 'lazy'"
-      @load="loaded = true"
-    >
-
-    <img
-      v-if="lazy"
+      v-if="!priority"
       class="media-image__placeholder"
       :src="placeholder"
       :width="size.width"
       :height="size.height"
+      :loading="loading"
       alt=""
-      loading="lazy"
-    >
-  </picture>
+      aria-hidden="true"
+    />
+
+    <NuxtImg
+      ref="image"
+      v-bind="imgAttrs"
+      class="media-image__asset"
+      :src="src"
+      :width="size.width"
+      :height="size.height"
+      :sizes="sizes"
+      :alt="alt ?? asset.alt ?? ''"
+      :loading="loading"
+      :fetchpriority="priority ? 'high' : undefined"
+      @load="onSettled"
+      @error="onSettled"
+    />
+  </div>
 </template>
 
 <style scoped>
@@ -123,42 +123,47 @@ const imgAttrs = computed(() => ({
   height: inherit;
 }
 
-.media-image__asset {
-  width: 100%;
-  height: inherit;
-  object-fit: cover;
-
-  &.is-lazy {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-
-    backface-visibility: hidden;
-    opacity: 0;
-
-    transition: opacity var(--transition-duration) var(--ease-out);
-  }
-
-  &.is-loaded {
-    opacity: 1;
-  }
-}
-
 .media-image__placeholder {
   pointer-events: none;
 
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  filter: blur(8px);
+
+  .media-image--loaded & {
+    opacity: 0;
+    transition: opacity calc(var(--transition-duration) * 2) var(--ease-out) calc(var(--transition-duration) / 2);
+  }
+}
+
+.media-image__asset {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
   width: 100%;
   height: inherit;
   object-fit: cover;
 
-  backface-visibility: hidden;
-  opacity: 1;
-  filter: blur(8px);
-
-  transition: opacity calc(var(--transition-duration) * 2) var(--ease-out) calc(var(--transition-duration) / 2);
-
-  .media-image__asset.is-loaded + & {
+  .media-image--pending & {
     opacity: 0;
+  }
+
+  .media-image--loaded & {
+    transition: opacity var(--transition-duration) var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-image__placeholder,
+  .media-image__asset {
+    transition: none !important;
   }
 }
 </style>

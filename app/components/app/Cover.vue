@@ -29,21 +29,7 @@ onMounted(async () => {
 
 <template>
   <div
-    class="
-      app-cover
-      fixed
-      inset-0
-      z-(--app-layer-three)
-      flex
-      items-center
-      justify-center
-      h-(--app-cover-height)
-      text-white
-      bg-green
-      transition-opacity
-      duration-500
-      ease-smooth
-    "
+    class="app-cover fixed inset-0 z-(--app-layer-three) flex items-center justify-center h-(--app-cover-height) text-white bg-green transition-opacity duration-500 ease-smooth"
     :class="{
       'opacity-0 pointer-events-none is-hidden': !coverVisible,
       'opacity-100 pointer-events-auto': coverVisible,
@@ -52,15 +38,7 @@ onMounted(async () => {
     <div class="wrapper">
       <h1
         v-if="message"
-        class="
-          type-responsive-app-cover
-          text-center
-          text-wrap-balance
-          transition-opacity
-          duration-500
-          ease-smooth
-          max-sm:whitespace-pre-line
-        "
+        class="type-responsive-app-cover text-center text-wrap-balance transition-opacity duration-500 ease-smooth max-sm:whitespace-pre-line"
         :class="{
           'opacity-0': !messageVisible,
           'opacity-100': messageVisible,

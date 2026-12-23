@@ -3,9 +3,10 @@ import type { BlockMenus, LinkGroup, Settings } from '#storyblok-components'
 
 interface Props {
   block: BlockMenus
+  priority?: boolean
 }
 
-const { block } = defineProps<Props>()
+const { block, priority = false } = defineProps<Props>()
 
 const assetType = computed(() => storyblokAssetType(block.media?.filename || ''))
 
@@ -13,8 +14,7 @@ const settings = await useStory<Settings>('/settings')
 
 // Hacky as FOOK: Get the menus from the navigation_new field
 const targetMenuNavigation = settings.value?.content?.navigation_new?.find(
-  (item): item is LinkGroup =>
-    item._uid === 'fe37b5ba-350c-46ae-8f1f-cde1956b0268' && 'links' in item,
+  (item): item is LinkGroup => item._uid === 'fe37b5ba-350c-46ae-8f1f-cde1956b0268' && 'links' in item,
 )
 
 const getMenus = computed(() => {
@@ -51,12 +51,8 @@ const getMenus = computed(() => {
         class="col-start-2 col-end-12 rounded-xs"
         :asset="block.media"
         ratio="5:2"
-        :sizes="`
-          100vw
-          sm:100vw
-          md:${10 / 12 * 100}vw
-          3xl:${10 / 12 * 1800}px
-        `"
+        :priority="priority"
+        :sizes="columnSizes(10)"
       />
     </div>
 

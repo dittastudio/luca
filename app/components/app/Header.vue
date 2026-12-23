@@ -6,10 +6,10 @@ import IconMichelin from '@/assets/icons/michelin.svg'
 interface Props {
   items?: (Link | LinkGroup)[]
   logoHidden?: boolean
-  reservationHidden?: boolean
+  detailsHidden?: boolean
 }
 
-const { items = [], logoHidden, reservationHidden } = defineProps<Props>()
+const { items = [], logoHidden, detailsHidden } = defineProps<Props>()
 
 const prevScrollPos = ref<number>(0)
 const hasScrolled = ref<boolean>(false)
@@ -56,7 +56,7 @@ const headerClasses = computed<Record<string, boolean>>(() => ({
   'app-header--has-scrolled-up': hasScrolledUp.value,
   'app-header--has-scrolled-down': hasScrolledDown.value,
   'app-header--logo-hidden': logoHidden,
-  'app-header--reservation-hidden': reservationHidden,
+  'app-header--details-hidden': detailsHidden,
 }))
 
 const toggleNavigation = () => {
@@ -102,11 +102,7 @@ onUnmounted(() => {
     <!-- START: Mobile only background overlay -->
     <button
       tabindex="-1"
-      :class="[
-        'app-header__bg--mobile',
-        'absolute inset-0 h-screen cursor-default bg-green',
-        'md:hidden',
-      ]"
+      :class="['app-header__bg--mobile', 'absolute inset-0 h-screen cursor-default bg-green', 'md:hidden']"
       type="button"
       @click="closeAllDropdowns"
     >
@@ -132,11 +128,7 @@ onUnmounted(() => {
     <div class="relative flex items-center justify-between h-full py-(--app-header-padding-y) md:items-start wrapper">
       <!-- START: Mobile only hamburger -->
       <button
-        :class="[
-          'app-header__switch',
-          'relative z-1 -m-4 p-4 pointer-events-auto',
-          'md:hidden',
-        ]"
+        :class="['app-header__switch', 'relative z-1 -m-4 p-4 pointer-events-auto', 'md:hidden']"
         type="button"
         @click="toggleNavigation"
       >
@@ -213,21 +205,16 @@ onUnmounted(() => {
             </template>
           </div>
 
-          <div class="max-md:flex max-md:flex-col max-md:items-center max-md:justify-center max-md:gap-6 max-md:w-full max-md:pt-8 md:hidden">
-            <IconMichelin class="app-header__michelin w-[20px] h-[23px] backface-hidden md:hidden" />
-
+          <div
+            class="max-md:flex max-md:flex-col max-md:items-center max-md:justify-center max-md:gap-6 max-md:w-full max-md:pt-8 md:hidden"
+          >
             <button
-              :class="[
-                'app-header__cta',
-                'block pointer-events-auto',
-              ]"
+              :class="['app-header__cta', 'block pointer-events-auto']"
               type="button"
               :tabindex="reservationsOpen ? '0' : '-1'"
               @click="reservationsOpen = true"
             >
-              <AppearanceButton>
-                Reservations
-              </AppearanceButton>
+              <AppearanceButton> Reservations </AppearanceButton>
             </button>
           </div>
         </nav>
@@ -245,7 +232,7 @@ onUnmounted(() => {
       </div>
 
       <div class="app-header__details flex gap-6 items-center">
-        <IconMichelin class="w-[20px] h-[23px] max-md:hidden" />
+        <IconMichelin class="w-[20px] h-[23px]" />
 
         <button
           class="app-header__reservations"
@@ -264,7 +251,7 @@ onUnmounted(() => {
         <AppModal
           :is-open="reservationsOpen"
           :force="reservationsForce"
-          @close="() => reservationsOpen = false"
+          @close="() => (reservationsOpen = false)"
         >
           <iframe
             src="https://www.sevenrooms.com/reservations/luca"
@@ -350,12 +337,12 @@ onUnmounted(() => {
 .app-header__gradient {
   translate: 0 -100% 0;
   opacity: 0;
-  fill: url("#app-header__gradient");
+  fill: url('#app-header__gradient');
   transition:
     opacity 0.4s var(--ease-in),
     translate 0.4s var(--ease-in);
 
-  .app-header--has-scrolled:not(.app-header--is-open, .app-header--reservation-hidden) & {
+  .app-header--has-scrolled:not(.app-header--is-open, .app-header--details-hidden) & {
     translate: 0 0 0;
     opacity: 1;
     transition:
@@ -470,16 +457,6 @@ onUnmounted(() => {
   }
 }
 
-.app-header__michelin {
-  opacity: 0;
-  transition: opacity 0.1s var(--ease-smooth);
-
-  .app-header--is-open & {
-    opacity: 1;
-    transition: opacity 0.5s var(--ease-outQuart) 0.5s;
-  }
-}
-
 .app-header__cta {
   opacity: 0;
   translate: 0 50% 0;
@@ -538,18 +515,13 @@ onUnmounted(() => {
 
   transition: opacity 0.5s var(--ease-smooth);
 
-  .app-header--reservation-hidden & {
+  .app-header--details-hidden & {
     opacity: 0;
     pointer-events: none;
     transition-duration: 0.2s;
   }
-}
 
-.app-header__reservations {
   @variant max-md {
-    opacity: 1;
-    transition: opacity 0.5s var(--ease-smooth);
-
     .app-header--is-open & {
       opacity: 0;
       transition-duration: 0.2s;

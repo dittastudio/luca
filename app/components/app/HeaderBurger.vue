@@ -56,7 +56,9 @@ const { isOpen = false } = defineProps<Props>()
   .app-header-burger--is-open & {
     &::before,
     &::after {
-      transition: translate var(--burger-in-open), rotate var(--burger-out-open);
+      transition:
+        translate var(--burger-in-open),
+        rotate var(--burger-out-open);
     }
 
     &::before {

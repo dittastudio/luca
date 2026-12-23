@@ -16,10 +16,50 @@
   }
 
   @font-face {
-    font-family: "American Grotesk";
+    font-family: 'American Grotesk';
     font-weight: normal;
     font-style: normal;
     font-display: swap;
     src: url('/fonts/american-grotesk-condensed-medium.woff2') format('woff2');
+  }
+
+  /*
+   * Fallbacks sized to match the web fonts, so text barely moves when they swap in.
+   * The values were measured by @nuxt/fonts (fontaine) from the .woff2 files: if a font
+   * file changes, measure it again.
+   */
+  @font-face {
+    font-family: 'Magister Fallback';
+    font-style: normal;
+    src: local('Times New Roman'), local('TimesNewRomanPSMT');
+    size-adjust: 106.339%;
+    ascent-override: 89.3374%;
+    descent-override: 23.5098%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Magister Fallback';
+    font-style: italic;
+    src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+    size-adjust: 97.4769%;
+    ascent-override: 97.459%;
+    descent-override: 25.6471%;
+    line-gap-override: 0%;
+  }
+
+  /*
+   * American Grotesk is only ever set in uppercase, and Arial's capitals are wide for a
+   * condensed face: size-adjust is scaled from the measured 80.53% to match cap widths,
+   * and the ascent and descent are scaled up by the same ratio to keep the line height.
+   */
+  @font-face {
+    font-family: 'American Grotesk Fallback';
+    font-style: normal;
+    src: local('Arial'), local('ArialMT');
+    size-adjust: 70.608%;
+    ascent-override: 147.009%;
+    descent-override: 33.141%;
+    line-gap-override: 0%;
   }
 }

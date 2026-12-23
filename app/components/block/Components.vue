@@ -8,17 +8,20 @@ interface Props {
 const { content } = defineProps<Props>()
 
 const route = useRoute()
-const isHome = computed(() => ['/', '/home'].includes(route.path))
-const isStory = computed(() => route.path.startsWith('/stories/'))
+const isHome = computed(() => isHomeRoute(route.path))
+const inStory = useInStory()
+
+// The /stories list stays mounted under an open story; only the story's first block gets priority then.
+const isPriority = (index: number) => index === 0 && (inStory || !isStoryRoute(route))
 </script>
 
 <template>
   <div
     class="block-components"
-    :class="{ 'block-components--home': isHome, 'block-components--story': isStory }"
+    :class="{ 'block-components--home': isHome, 'block-components--story': inStory }"
   >
     <section
-      v-for="block in content.blocks"
+      v-for="(block, index) in content.blocks"
       :key="block._uid"
       class="block-components__item"
       :class="`block-components__item--${block.component}`"
@@ -31,31 +34,37 @@ const isStory = computed(() => route.path.startsWith('/stories/'))
       <BlockCard
         v-else-if="block.component === 'block_card'"
         :block="block"
+        :priority="isPriority(index)"
       />
 
       <BlockCardEditorial
         v-else-if="block.component === 'block_card_editorial'"
         :block="block"
+        :priority="isPriority(index)"
       />
 
       <BlockCarousel
         v-else-if="block.component === 'block_carousel'"
         :block="block"
+        :priority="isPriority(index)"
       />
 
       <BlockGallery
         v-else-if="block.component === 'block_gallery'"
         :block="block"
+        :priority="isPriority(index)"
       />
 
       <BlockMedia
         v-else-if="block.component === 'block_media'"
         :block="block"
+        :priority="isPriority(index)"
       />
 
       <BlockMenus
         v-else-if="block.component === 'block_menus'"
         :block="block"
+        :priority="isPriority(index)"
       />
 
       <BlockPlayer
@@ -66,6 +75,7 @@ const isStory = computed(() => route.path.startsWith('/stories/'))
       <BlockSplit
         v-else-if="block.component === 'block_split'"
         :block="block"
+        :priority="isPriority(index)"
       />
 
       <BlockText
@@ -113,7 +123,6 @@ const isStory = computed(() => route.path.startsWith('/stories/'))
 
 .block-components__item--block_carousel + .block-components__item--block_carousel {
   --_spacing: clamp(80px, 65.9155px + 3.7559vw, 120px);
-
 }
 
 .block-components__item--block_card + .block-components__item--block_card,
@@ -162,7 +171,10 @@ const isStory = computed(() => route.path.startsWith('/stories/'))
   }
 
   @variant md {
-    padding-block-start: max(calc((var(--app-cover-logo-height) / 2) - (0.212 * (var(--_max-width) - (var(--app-outer-gutter) * 2)))), --spacing(12));
+    padding-block-start: max(
+      calc((var(--app-cover-logo-height) / 2) - (0.212 * (var(--_max-width) - (var(--app-outer-gutter) * 2)))),
+      --spacing(12)
+    );
   }
 
   @variant 3xl {

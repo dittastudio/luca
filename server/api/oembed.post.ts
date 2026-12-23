@@ -41,7 +41,7 @@ export default defineEventHandler(async (event) => {
     'www.youtube.com': 'https://youtube.com/oembed',
   }
 
-  const body = await readBody(event) as Fields | undefined
+  const body = (await readBody(event)) as Fields | undefined
 
   if (!body) {
     throw createError({
@@ -71,7 +71,7 @@ export default defineEventHandler(async (event) => {
   const serviceUrl = platforms[requestUrl.hostname as keyof typeof platforms]
 
   if (!serviceUrl) {
-    const services = Object.keys(platforms).map(item => item.replace('www.', ''))
+    const services = Object.keys(platforms).map((item) => item.replace('www.', ''))
     const uniques = [...new Set(services)]
     const formatter = new Intl.ListFormat('en', {
       style: 'long',
@@ -89,7 +89,7 @@ export default defineEventHandler(async (event) => {
     method: 'get',
   })
 
-  const data = await request.json() as OembedResponse
+  const data = (await request.json()) as OembedResponse
   const dom = new jsdom.JSDOM(data.html)
   const iframe: HTMLIFrameElement | null = dom.window.document.querySelector('iframe')
 
@@ -118,6 +118,7 @@ export default defineEventHandler(async (event) => {
   }
 
   iframe.setAttribute('src', srcUrl.toString())
+  iframe.setAttribute('loading', 'lazy')
 
   const payload = {
     ...data,

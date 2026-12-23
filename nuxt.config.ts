@@ -6,11 +6,11 @@ const isSpa = process.env.IS_SPA === 'true'
 
 export default defineNuxtConfig({
   modules: [
-    '@nuxt/eslint',
     '@nuxtjs/seo',
     'nuxt-gtag',
     'nuxt-ai-ready',
-    ['@nuxt/image', 
+    [
+      '@nuxt/image',
       {
         provider: 'storyblok',
         storyblok: {
@@ -23,19 +23,24 @@ export default defineNuxtConfig({
         domains: ['storyblok.com', 'luca.restaurant'],
         quality: 80,
         screens: {
-          'xs': 375,
-          'sm': 640,
-          'md': 768,
-          'lg': 1024,
-          'xl': 1200,
+          xs: 375,
+          sm: 640,
+          md: 768,
+          lg: 1024,
+          xl: 1200,
           '2xl': 1440,
           '3xl': 1920,
         },
-      } 
+      },
     ],
-    ['@storyblok/nuxt', {
-      accessToken: process.env.NUXT_STORYBLOK_TOKEN
-    }],
+    [
+      '@storyblok/nuxt',
+      {
+        clientOptions: {
+          accessToken: process.env.NUXT_STORYBLOK_TOKEN,
+        },
+      },
+    ],
   ],
   ssr: !isSpa,
   components: true,
@@ -51,7 +56,7 @@ export default defineNuxtConfig({
         { name: 'msapplication-TileColor', content: '#2D3F2F' },
         { name: 'theme-color', content: '#2D3F2F' },
         { name: 'google', content: 'notranslate' },
-        { 'http-equiv': 'content-language', 'content': 'en-GB' },
+        { 'http-equiv': 'content-language', content: 'en-GB' },
       ],
       link: [
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
@@ -59,8 +64,13 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://a2.storyblok.com' },
         { rel: 'manifest', href: '/site.webmanifest' },
         { rel: 'preload', type: 'font/woff2', href: '/fonts/Magister-Regular.woff2', as: 'font', crossorigin: '' },
-        { rel: 'preload', type: 'font/woff2', href: '/fonts/Magister-Italic.woff2', as: 'font', crossorigin: '' },
-        { rel: 'preload', type: 'font/woff2', href: '/fonts/american-grotesk-condensed-medium.woff2', as: 'font', crossorigin: '' },
+        {
+          rel: 'preload',
+          type: 'font/woff2',
+          href: '/fonts/american-grotesk-condensed-medium.woff2',
+          as: 'font',
+          crossorigin: '',
+        },
       ],
     },
     pageTransition: { name: 'fade', mode: 'out-in' },
@@ -84,9 +94,6 @@ export default defineNuxtConfig({
       ignore: [(route) => route.includes('?')],
     },
   },
-  future: {
-    compatibilityVersion: 4,
-  },
   features: {
     noScripts: false,
   },
@@ -105,13 +112,13 @@ export default defineNuxtConfig({
     public: {
       STORYBLOK_TOKEN: process.env.NUXT_STORYBLOK_TOKEN,
       STORYBLOK_VERSION: process.env.NUXT_STORYBLOK_VERSION,
+      // Local dev only: set to true in .env to skip the splash cover
+      HIDE_COVER: process.env.NUXT_PUBLIC_HIDE_COVER === 'true',
     },
   },
   vite: {
     resolve: {
-      dedupe: [
-        'vue',
-      ],
+      dedupe: ['vue'],
     },
     plugins: [
       tailwindcss(),
@@ -119,12 +126,6 @@ export default defineNuxtConfig({
         svgo: false,
       }),
     ],
-    vue: {
-      script: {
-        defineModel: true,
-        propsDestructure: true,
-      },
-    },
   },
   typescript: {
     strict: true,
@@ -132,12 +133,6 @@ export default defineNuxtConfig({
   postcss: {
     plugins: {
       'postcss-nested': {},
-    },
-  },
-  eslint: {
-    config: {
-      standalone: false,
-      stylistic: true,
     },
   },
   gtag: {

@@ -4,9 +4,10 @@ import type { SwiperOptions } from 'swiper/types'
 
 interface Props {
   block: BlockCard
+  priority?: boolean
 }
 
-const { block } = defineProps<Props>()
+const { block, priority = false } = defineProps<Props>()
 
 const getAssetType = (filename?: string | null) => storyblokAssetType(filename || '')
 const columnSpan = computed(() => Number(block.column_end) - Number(block.column_start))
@@ -28,12 +29,7 @@ const swiperOptions: SwiperOptions = {
     data-component="block-card"
     class="wrapper md:grid md:grid-cols-(--app-grid) md:gap-(--app-inner-gutter)"
   >
-    <div
-      :class="[
-        colStartMap[block.column_start],
-        colEndMap[block.column_end],
-      ]"
-    >
+    <div :class="[colStartMap[block.column_start], colEndMap[block.column_end]]">
       <StoryblokLink :item="block.link">
         <CardMedia
           :title="block.title"
@@ -48,19 +44,15 @@ const swiperOptions: SwiperOptions = {
                 :pagination="false"
                 :options="swiperOptions"
               >
-                <template #slide="{ slide }">
+                <template #slide="{ slide, index }">
                   <template v-if="slide?.filename">
                     <MediaImage
                       v-if="getAssetType(slide.filename) === 'image'"
                       class="rounded-xs"
                       :asset="slide"
                       :ratio="block.ratio"
-                      :sizes="`
-                        100vw
-                        sm:100vw
-                        md:${Number(columnSpan) / 12 * 100}vw
-                        3xl:${Number(columnSpan) / 12 * 1800}px
-                      `"
+                      :priority="priority && index === 0"
+                      :sizes="columnSizes(columnSpan)"
                     />
 
                     <MediaVideo

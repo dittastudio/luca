@@ -1,12 +1,12 @@
-@import "./resets.css";
-@import "./fonts.css";
-@import "./page.css";
-@import "./type.css";
-@import "./prose.css";
-@import "./storyblok.css";
-@import "./transitions.css";
+@import './resets.css';
+@import './fonts.css';
+@import './page.css';
+@import './type.css';
+@import './prose.css';
+@import './storyblok.css';
+@import './transitions.css';
 
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @custom-variant only-hover (@media (hover: hover));
 
@@ -29,8 +29,8 @@
 
   --spacing: 5px;
 
-  --font-heading: "American Grotesk", sans-serif, system-ui;
-  --font-body: Magister, serif, system-ui;
+  --font-heading: 'American Grotesk', 'American Grotesk Fallback', sans-serif;
+  --font-body: Magister, 'Magister Fallback', serif;
 
   --text-10: 0.625rem; /* 10px */
   --text-12: 0.75rem; /* 12px */
@@ -109,10 +109,16 @@
     --app-header-height: 87px;
     --app-header-padding-y: --spacing(4);
 
-    /* Layers */
+    /* Layers
+     * one:   sticky cover logo (AppCoverLogo)
+     * two:   home page blocks after the first, so they scroll over the cover logo (BlockComponents)
+     * three: splash cover (AppCover, PageCover)
+     * four:  story modal, above the footer (AppStory)
+     */
     --app-layer-one: 1;
     --app-layer-two: 2;
     --app-layer-three: 3;
+    --app-layer-four: 4;
 
     @variant sm {
       --app-grid: repeat(4, minmax(0, 1fr));
@@ -132,7 +138,9 @@
     }
 
     /* Force CSS variables for breakpoints and colors */
-    --force-colors: var(--color-white) var(--color-black) var(--color-offwhite) var(--color-mint) var(--color-green) var(--color-olive) var(--color-brown);
-    --force-breakpoints: var(--breakpoint-xs) var(--breakpoint-sm) var(--breakpoint-md) var(--breakpoint-lg) var(--breakpoint-xl) var(--breakpoint-2xl) var(--breakpoint-3xl);
+    --force-colors: var(--color-white) var(--color-black) var(--color-offwhite) var(--color-mint) var(--color-green)
+      var(--color-olive) var(--color-brown);
+    --force-breakpoints: var(--breakpoint-xs) var(--breakpoint-sm) var(--breakpoint-md) var(--breakpoint-lg)
+      var(--breakpoint-xl) var(--breakpoint-2xl) var(--breakpoint-3xl);
   }
 }

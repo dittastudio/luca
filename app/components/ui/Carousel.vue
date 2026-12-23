@@ -1,7 +1,6 @@
 <script lang="ts" setup generic="T">
+import type Swiper from 'swiper'
 import type { SwiperOptions } from 'swiper/types'
-import Swiper from 'swiper'
-import { Autoplay, EffectFade, Keyboard, Navigation, Pagination } from 'swiper/modules'
 import ArrowLeft from '@/assets/icons/arrow-left.svg'
 import ArrowRight from '@/assets/icons/arrow-right.svg'
 
@@ -28,7 +27,7 @@ const paginationEl = ref<HTMLDivElement | null>(null)
 const currentSlidesPerView = 1
 
 const updatePagination = (swiper: Swiper) => {
-  if (swiper.realIndex < (slides.length - (currentSlidesPerView + 1))) {
+  if (swiper.realIndex < slides.length - (currentSlidesPerView + 1)) {
     const bulletSize = 16
     const position = swiper.realIndex < 3 ? 0 : -Math.abs(bulletSize * (swiper.realIndex - 2))
 
@@ -36,8 +35,20 @@ const updatePagination = (swiper: Swiper) => {
   }
 }
 
-const initSwiper = () => {
+let isUnmounted = false
+
+const initSwiper = async () => {
   if (!swiperEl.value) {
+    return
+  }
+
+  // Loaded here so Swiper only downloads on pages that render a carousel
+  const [{ default: Swiper }, { Autoplay, EffectFade, Keyboard, Navigation, Pagination }] = await Promise.all([
+    import('swiper'),
+    import('swiper/modules'),
+  ])
+
+  if (isUnmounted || !swiperEl.value) {
     return
   }
 
@@ -79,13 +90,14 @@ const initSwiper = () => {
   })
 }
 
-onMounted(async () => {
-  await wait(1000)
+onMounted(initSwiper)
 
-  initSwiper()
+onUnmounted(() => {
+  isUnmounted = true
+  // Keep Swiper's inline styles: a parent leave transition can keep this element on screen after unmount,
+  // and cleaning them would snap the carousel back to its first slide while it fades out
+  swiper.value?.destroy(true, false)
 })
-
-onUnmounted(() => swiper.value?.destroy())
 
 watch(
   () => slides,
@@ -95,18 +107,20 @@ watch(
   },
 )
 
-watch(() => options, () => {
-  if (!swiper.value) {
-    return
-  }
+watch(
+  () => options,
+  () => {
+    if (!swiper.value) {
+      return
+    }
 
-  if (typeof options?.autoplay === 'boolean' && !options?.autoplay) {
-    swiper.value.autoplay.pause()
-  }
-  else if (typeof options?.autoplay === 'object') {
-    swiper.value.autoplay.start()
-  }
-})
+    if (typeof options?.autoplay === 'boolean' && !options?.autoplay) {
+      swiper.value.autoplay.pause()
+    } else if (typeof options?.autoplay === 'object') {
+      swiper.value.autoplay.start()
+    }
+  },
+)
 </script>
 
 <template>
@@ -253,7 +267,11 @@ watch(() => options, () => {
     height: 400px;
     margin: auto;
 
-    background-image: radial-gradient(circle, --alpha(var(--color-black) / 50%) 0%, --alpha(var(--color-black) / 0%) 50%);
+    background-image: radial-gradient(
+      circle,
+      --alpha(var(--color-black) / 50%) 0%,
+      --alpha(var(--color-black) / 0%) 50%
+    );
     background-repeat: no-repeat;
     background-size: contain;
   }

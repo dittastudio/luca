@@ -9,13 +9,13 @@ const { title, headline } = defineProps<Props>()
 
 <template>
   <div class="relative isolate">
-    <div
-      class="card-media__media"
-    >
+    <div class="card-media__media">
       <slot name="media" />
     </div>
 
-    <div class="card-media__content p-4 text-center md:absolute md:inset-0 md:flex md:flex-col md:items-center md:justify-center">
+    <div
+      class="card-media__content p-4 text-center md:absolute md:inset-0 md:flex md:flex-col md:items-center md:justify-center"
+    >
       <h2
         v-if="title"
         class="card-media__title type-h3"
@@ -39,7 +39,6 @@ const { title, headline } = defineProps<Props>()
 .card-media__media {
   @media (hover: hover) {
     @variant md {
-      will-change: filter;
       opacity: 1;
       filter: blur(0);
       transition: filter 0.7s var(--ease-smooth);

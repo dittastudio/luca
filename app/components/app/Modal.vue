@@ -36,7 +36,6 @@ const animationend = (event: AnimationEvent) => {
 
 const closeModal = () => {
   dialog.value?.classList.add('app-modal--close')
-  dialog.value?.addEventListener('animationend', animationend)
 }
 
 const setClose = () => {
@@ -49,20 +48,9 @@ const closeWithEscKey = (event: KeyboardEvent) => {
   }
 }
 
-onMounted(() => {
-  dialog.value?.addEventListener('cancel', event => event.preventDefault())
-  dialog.value?.addEventListener('keyup', event => closeWithEscKey(event))
-})
-
-onUnmounted(() => {
-  dialog.value?.removeEventListener('cancel', event => event.preventDefault())
-  dialog.value?.removeEventListener('keyup', event => closeWithEscKey(event))
-  dialog.value?.removeEventListener('animationend', animationend)
-})
-
 watch(
   () => isOpen,
-  openVal => openVal ? openModal() : closeModal(),
+  (openVal) => (openVal ? openModal() : closeModal()),
 )
 </script>
 
@@ -71,21 +59,22 @@ watch(
     ref="dialog"
     class="app-modal block overflow-x-hidden w-full max-w-full max-h-full m-auto bg-transparent"
     @click.self="setClose"
+    @cancel.prevent
+    @keyup="closeWithEscKey"
+    @animationend="animationend"
   >
     <div class="app-modal__container w-full max-w-[696px] m-auto">
       <div class="relative">
         <button
           :class="[
-            'absolute z-1 top-3 right-3 -m-4 p-4',
+            'absolute z-1 top-3 left-3 -m-4 p-4',
             'text-white outline-none',
             'transition-opacity duration-200 ease-smooth',
             'hover:opacity-60',
           ]"
           @click="setClose"
         >
-          <span
-            class="flex items-center size-6 p-[8px] text-white bg-white/20 rounded-full"
-          >
+          <span class="flex items-center size-6 p-[8px] text-white bg-white/20 rounded-full">
             <span
               :class="[
                 'relative block w-full h-[1.5px]',
@@ -95,9 +84,7 @@ watch(
             />
           </span>
 
-          <span class="sr-only">
-            Close
-          </span>
+          <span class="sr-only"> Close </span>
         </button>
 
         <div class="flex w-full min-h-[200px] bg-white/20 text-green rounded-xs border border-white/20 overflow-hidden">
